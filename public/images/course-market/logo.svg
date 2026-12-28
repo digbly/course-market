@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Course Market">
+  <path d="M24 13.5c-3.6-2.6-8.4-3.4-13-2.2v22c4.6-1.2 9.4-.4 13 2.2 3.6-2.6 8.4-3.4 13-2.2v-22c-4.6-1.2-9.4-.4-13 2.2Z" fill="#ffffff" fill-opacity=".95"/>
+  <path d="M24 13.5v22" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M15 20c1.8-.2 3.6.1 5.2.9M15 25c1.8-.2 3.6.1 5.2.9M28.8 20.9c1.6-.8 3.4-1.1 5.2-.9M28.8 25.9c1.6-.8 3.4-1.1 5.2-.9" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="m24 5 10.5 5.2L24 15.4l-10.5-5.2L24 5Z" fill="#ffffff"/>
+  <path d="M34.5 10.2v4.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</svg>

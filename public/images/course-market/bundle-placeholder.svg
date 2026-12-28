@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Course bundle placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#312e81"/>
+      <stop offset=".55" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#g)"/>
+  <circle cx="560" cy="80" r="120" fill="#fff" fill-opacity=".08"/>
+  <circle cx="80" cy="340" r="130" fill="#fff" fill-opacity=".07"/>
+  <g opacity=".95">
+    <rect x="128" y="124" width="190" height="132" rx="20" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+    <rect x="152" y="150" width="104" height="12" rx="6" fill="#fff" fill-opacity=".65"/>
+    <rect x="152" y="176" width="76" height="9" rx="4.5" fill="#fff" fill-opacity=".45"/>
+    <rect x="152" y="204" width="142" height="30" rx="10" fill="#fff" fill-opacity=".22"/>
+    <rect x="260" y="152" width="142" height="168" rx="20" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+    <rect x="284" y="178" width="94" height="12" rx="6" fill="#fff" fill-opacity=".75"/>
+    <rect x="284" y="202" width="68" height="9" rx="4.5" fill="#fff" fill-opacity=".5"/>
+    <rect x="284" y="232" width="94" height="44" rx="12" fill="#fff" fill-opacity=".28"/>
+    <path d="m322 246 18 12-18 12v-24Z" fill="#fff"/>
+    <circle cx="468" cy="244" r="52" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+    <path d="M454 226h28v36h-28zM446 234h8v20h-8zM482 234h8v20h-8z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="128" y="288" width="132" height="14" rx="7" fill="#fff" fill-opacity=".5"/>
+    <rect x="128" y="316" width="84" height="10" rx="5" fill="#fff" fill-opacity=".32"/>
+    <rect x="260" y="340" width="142" height="10" rx="5" fill="#fff" fill-opacity=".3"/>
+  </g>
+  <g transform="translate(452 64)">
+    <rect width="128" height="48" rx="16" fill="#fff"/>
+    <circle cx="26" cy="24" r="13" fill="#dcfce7"/>
+    <path d="m21 24 4 4 7-8" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="48" y="15" width="62" height="8" rx="4" fill="#334155"/>
+    <rect x="48" y="29" width="42" height="6" rx="3" fill="#cbd5e1"/>
+  </g>
+</svg>

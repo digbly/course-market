@@ -1,0 +1,16 @@
+{
+    "name": "Lms",
+    "alias": "lms",
+    "description": "Online course marketplace domain: instructors, courses, curriculum, learning, commerce, payouts, growth and community.",
+    "keywords": [
+        "lms",
+        "courses",
+        "marketplace",
+        "learning"
+    ],
+    "priority": 0,
+    "providers": [
+        "Modules\\Lms\\Providers\\LmsServiceProvider"
+    ],
+    "files": []
+}

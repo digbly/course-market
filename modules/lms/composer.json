@@ -1,0 +1,39 @@
+{
+    "name": "digbly/lms",
+    "description": "Learning marketplace domain for Course Market: instructors, courses, curriculum, learning, commerce, payouts, growth and community.",
+    "type": "digbly-module",
+    "authors": [
+        {
+            "name": "Digbly",
+            "email": "admin@digbly.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "digbly/core": "^1.1",
+        "laravel/framework": "^12.0",
+        "nwidart/laravel-modules": "^12.0",
+        "barryvdh/laravel-dompdf": "^3.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Lms\\": "app/",
+            "Modules\\Lms\\Database\\Factories\\": "database/factories/",
+            "Modules\\Lms\\Database\\Seeders\\": "database/seeders/"
+        },
+        "files": [
+            "app/Support/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Lms\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    }
+}

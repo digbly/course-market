@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Instructor cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#312e81"/>
+      <stop offset=".55" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <circle cx="1010" cy="80" r="180" fill="#fff" fill-opacity=".08"/>
+  <circle cx="230" cy="360" r="220" fill="#fff" fill-opacity=".06"/>
+  <circle cx="700" cy="200" r="140" fill="#a78bfa" fill-opacity=".2"/>
+  <path d="M0 320c180-60 360-60 540 0s360 60 660 0v80H0Z" fill="#fff" fill-opacity=".05"/>
+  <g stroke="#fff" stroke-opacity=".18" stroke-width="2" fill="none">
+    <circle cx="880" cy="210" r="90"/>
+    <circle cx="880" cy="210" r="130"/>
+    <path d="M720 210h320M880 60v300"/>
+  </g>
+</svg>

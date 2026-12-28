@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('lms_course_revisions', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->uuid('course_id')->index();
+            $table->uuid('actor_id')->nullable()->index();
+            $table->string('summary')->nullable();
+            $table->json('snapshot');
+            $table->timestamps();
+
+            $table->foreign('course_id')
+                ->references('id')
+                ->on('lms_courses')
+                ->cascadeOnDelete();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('lms_course_revisions');
+    }
+};
