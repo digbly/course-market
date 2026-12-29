@@ -5,6 +5,7 @@ namespace Tests\Feature\Lms;
 use Database\Seeders\LmsDemoSeeder;
 use Digbly\Core\Facades\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Modules\Lms\Models\Certificate;
 use Modules\Lms\Models\Course;
 use Modules\Lms\Models\Order;
@@ -19,6 +20,9 @@ class DemoSeederTest extends TestCase
 
     public function test_database_seeder_builds_a_working_demo_marketplace_idempotently(): void
     {
+        Storage::fake('public');
+        Storage::fake('local');
+
         $this->seed();
 
         Setting::set('multiple_language', 'none');
@@ -31,6 +35,8 @@ class DemoSeederTest extends TestCase
         $this->assertSame(1, Subscription::query()->where('status', Subscription::STATUS_ACTIVE)->count());
         $this->assertGreaterThanOrEqual(4, Review::query()->count());
         $this->assertSame(2, PayoutRequest::query()->count());
+
+        $this->assertSame(0, Course::query()->whereNull('thumbnail_media_id')->count());
 
         $certificate = Certificate::query()->firstOrFail();
 

@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database: demo blog posts, editable CMS content
-     * and the complete Course Market LMS demo dataset.
+     * the complete Course Market LMS demo dataset and its images.
      */
     public function run(): void
     {
@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             BlogDemoSeeder::class,
             LmsPublicDemoSeeder::class,
             LmsDemoSeeder::class,
+            LmsDemoMediaSeeder::class,
         ]);
     }
 }
