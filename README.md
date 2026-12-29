@@ -97,7 +97,7 @@ The LMS module is enabled out of the box via `modules/statuses.json` (`{"Lms": t
 | `affiliate@coursemarket.test` | Approved affiliate (Casey Vo) | Referral link `/r/CASEY10`, click stats, conversion commission, own course purchase |
 | `pending.affiliate@coursemarket.test` | Pending affiliate | Admin affiliates approval queue |
 
-`php artisan demo:seed` is idempotent: re-running it does not duplicate orders, reviews, users or images. It asks for confirmation in production because the demo accounts use a public password. Images are committed in `database/seeders/demo/`, so no network access is needed; set `APP_URL` correctly so their URLs resolve.
+`php artisan demo:seed` is idempotent: re-running it does not duplicate orders, reviews, users or images. It asks for confirmation in production because the demo accounts use a public password. Images are committed in `database/demo/`, so no network access is needed; set `APP_URL` correctly so their URLs resolve.
 
 Scheduler (recommended in production, or use `php artisan schedule:work` locally):
 
@@ -162,7 +162,9 @@ app/
   Providers/FrontendServiceProvider.php   Page blocks, widgets, menus, theme settings, customizer
   Support/Lms/                 Public route/cart/catalog/block helpers & menu sources
 config/                        frontend.php, modules.php (file activator), lms.php via module
-database/seeders/              BlogDemoSeeder, LmsPublicDemoSeeder, LmsDemoSeeder, LmsCatalogDemoSeeder, LmsDemoMediaSeeder, demo/ (images)
+app/Console/Commands/          demo:seed (SeedDemoCommand) and its data in Demo/
+database/demo/                 images used by demo:seed
+database/seeders/              DatabaseSeeder (test user), BlogDemoSeeder
 modules/lms/                   digbly/lms module (domain models, migrations, admin controllers/views,
                                payment gateways, services/actions, listeners, console commands, lang en/vi)
 resources/views/frontend/      Public pages, shared components, blocks, widgets, auth overrides, student/ & instructor/ portals

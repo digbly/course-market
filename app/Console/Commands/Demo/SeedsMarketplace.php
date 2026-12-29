@@ -1,12 +1,11 @@
 <?php
 
-namespace Database\Seeders;
+namespace App\Console\Commands\Demo;
 
 use Barryvdh\DomPDF\Facade\Pdf;
 use Digbly\Core\Auth\Models\User;
 use Digbly\Core\Facades\Setting;
 use Digbly\Core\Models\Menus\Menu;
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -59,21 +58,10 @@ use Modules\Lms\Services\WalletService;
 use Throwable;
 
 /**
- * Complete, idempotent demo dataset for Course Market: users, instructors,
- * categories, six bilingual courses with chapters/lessons/quizzes/assignments/
- * live sessions, bundles, membership plans, coupons, a promotion, affiliate,
- * paid orders with real enrollments/commissions/notifications, a completed
- * course with certificate, reviews, Q&A, discussions and a payout history.
- *
- * Demo accounts (password: "password"):
- *  - admin@coursemarket.test        (super admin)
- *  - instructor@coursemarket.test   (approved instructor)
- *  - instructor2@coursemarket.test  (approved instructor)
- *  - student@coursemarket.test      (student, completed a course)
- *  - learner@coursemarket.test      (student, bundle + subscription + pending commissions)
- *  - affiliate@coursemarket.test    (approved affiliate)
+ * Users, courses, orders, learning progress and community data. Demo accounts
+ * (password: "password") are listed in the README.
  */
-class LmsDemoSeeder extends Seeder
+trait SeedsMarketplace
 {
     protected User $admin;
 
@@ -102,11 +90,11 @@ class LmsDemoSeeder extends Seeder
 
     protected ?MediaAsset $syllabusMedia = null;
 
-    public function run(): void
+    protected function seedMarketplace(): void
     {
         $this->seedCurrencies();
         $this->seedUsers();
-        $this->call(LmsCatalogDemoSeeder::class);
+        $this->seedCatalog();
         $this->seedChildCategories();
         $this->seedCourses();
         $this->seedBundlesAndPlans();
@@ -118,7 +106,7 @@ class LmsDemoSeeder extends Seeder
         $this->seedPayouts();
         $this->seedCommunityAndEngagement();
         $this->seedNotifications();
-        $this->seedMenus();
+        $this->seedMarketplaceMenus();
     }
 
     protected function ensureModuleEnabled(): void
@@ -1510,7 +1498,7 @@ class LmsDemoSeeder extends Seeder
             return $order->fresh();
         } catch (Throwable $exception) {
             if (app()->runningInConsole()) {
-                $this->command?->warn('Demo order skipped ('.$demoKey.'): '.$exception->getMessage());
+                $this->warn('Demo order skipped ('.$demoKey.'): '.$exception->getMessage());
             }
 
             return null;
@@ -1641,7 +1629,7 @@ class LmsDemoSeeder extends Seeder
         }
     }
 
-    protected function seedMenus(): void
+    protected function seedMarketplaceMenus(): void
     {
         // Add Bundles and Pricing to the main menu without duplicating items.
         $menu = Menu::query()->firstOrCreate(['name' => 'Main Menu']);

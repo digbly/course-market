@@ -1,10 +1,9 @@
 <?php
 
-namespace Database\Seeders;
+namespace App\Console\Commands\Demo;
 
 use Digbly\Core\Models\MediaItem;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 use Modules\Lms\Models\Bundle;
 use Modules\Lms\Models\Category;
@@ -12,11 +11,11 @@ use Modules\Lms\Models\Course;
 use Modules\Lms\Models\InstructorProfile;
 
 /**
- * Imports the photos in database/seeders/demo/images into the media library
- * and attaches them to the demo records. Images picked in the admin panel are
- * never overwritten. Run after LmsDemoSeeder.
+ * Imports the photos in database/demo/images into the media library and
+ * attaches them to the demo records. Images picked in the admin panel are never
+ * overwritten.
  */
-class LmsDemoMediaSeeder extends Seeder
+trait SeedsDemoMedia
 {
     protected const COURSES = [
         'course-laravel' => 'laravel-from-zero-to-production',
@@ -38,7 +37,7 @@ class LmsDemoMediaSeeder extends Seeder
 
     protected const INSTRUCTORS = ['alex-morgan', 'mia-tran'];
 
-    public function run(): void
+    protected function seedDemoMedia(): void
     {
         foreach (self::COURSES as $image => $slug) {
             $course = $this->translated(Course::class, $slug);
@@ -97,10 +96,10 @@ class LmsDemoMediaSeeder extends Seeder
 
     protected function import(string $image): ?MediaItem
     {
-        $path = database_path('seeders/demo/images/'.$image.'.jpg');
+        $path = database_path('demo/images/'.$image.'.jpg');
 
         if (! is_file($path)) {
-            $this->command?->warn('Demo image missing: '.$path);
+            $this->warn('Demo image missing: '.$path);
 
             return null;
         }

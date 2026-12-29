@@ -1,19 +1,17 @@
 <?php
 
-namespace Database\Seeders;
+namespace App\Console\Commands\Demo;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 use Modules\Lms\Models\Category;
 use Modules\Lms\Models\Tag;
 
 /**
- * Idempotent demo catalog data: a small set of top-level categories with
- * English/Vietnamese translations and popular course tags.
+ * Top-level course categories and popular tags.
  */
-class LmsCatalogDemoSeeder extends Seeder
+trait SeedsCatalog
 {
-    public function run(): void
+    protected function seedCatalog(): void
     {
         $categories = [
             [

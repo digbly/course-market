@@ -1,6 +1,6 @@
 # Demo images
 
-Photos used by `LmsDemoMediaSeeder`, committed so seeding works offline on any machine.
+Photos used by `php artisan demo:seed`, committed so seeding works offline on any machine.
 Downloaded from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license).
 The people shown are stock models, not the fictional demo instructors. Replace these before going live.
 

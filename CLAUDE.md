@@ -12,7 +12,8 @@ Modular CMS on Laravel 12 (PHP 8.2+). Both the admin panel and the public site a
 
 ```bash
 composer setup                 # install, .env, app key, Passport keys, migrate
-php artisan migrate --seed     # seeds test@example.com / password plus demo site content
+php artisan migrate --seed     # seeds test@example.com / password plus demo blog posts
+php artisan demo:seed          # migrate + full Course Market demo data and images
 php artisan permission:generate
 pnpm install && pnpm run build # public site assets (use pnpm, not npm); admin assets ship with digbly/core
 composer dev                   # serve + queue listener + Vite dev server

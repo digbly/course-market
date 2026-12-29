@@ -11,8 +11,8 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database: demo blog posts, editable CMS content
-     * the complete Course Market LMS demo dataset and its images.
+     * Seed a test user and demo blog posts. The full Course Market demo is
+     * loaded by `php artisan demo:seed`.
      */
     public function run(): void
     {
@@ -21,11 +21,6 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Test User', 'password' => 'password', 'email_verified_at' => now()]
         );
 
-        $this->call([
-            BlogDemoSeeder::class,
-            LmsPublicDemoSeeder::class,
-            LmsDemoSeeder::class,
-            LmsDemoMediaSeeder::class,
-        ]);
+        $this->call(BlogDemoSeeder::class);
     }
 }

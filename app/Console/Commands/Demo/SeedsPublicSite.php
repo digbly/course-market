@@ -1,24 +1,22 @@
 <?php
 
-namespace Database\Seeders;
+namespace App\Console\Commands\Demo;
 
 use Digbly\Core\Enums\PageStatus;
 use Digbly\Core\Facades\Setting;
 use Digbly\Core\Models\Menus\Menu;
 use Digbly\Core\Models\Pages\Page;
 use Digbly\Core\Models\ThemeSidebar;
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Schema;
 use Throwable;
 
 /**
- * Idempotent demo content for the Course Market public site: brand settings,
- * menus for every navigation location, a landing home page with LMS blocks in
- * English and Vietnamese, static pages and sidebar widgets.
+ * Brand settings, navigation menus, landing home page, static pages and
+ * sidebar widgets in English and Vietnamese.
  */
-class LmsPublicDemoSeeder extends Seeder
+trait SeedsPublicSite
 {
-    public function run(): void
+    protected function seedPublicSite(): void
     {
         $this->seedSettings();
         $this->seedMenus();

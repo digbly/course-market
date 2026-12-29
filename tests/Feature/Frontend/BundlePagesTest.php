@@ -4,12 +4,12 @@ namespace Tests\Feature\Frontend;
 
 use App\Support\Lms\PublicRoute;
 use App\Support\NavigationData;
-use Database\Seeders\LmsPublicDemoSeeder;
 use Digbly\Core\Auth\Models\User;
 use Digbly\Core\Facades\Setting;
 use Digbly\Core\Models\Menus\Menu;
 use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Modules\Lms\Models\Bundle;
 use Modules\Lms\Models\Course;
 use Modules\Lms\Models\Lesson;
@@ -316,15 +316,18 @@ class BundlePagesTest extends TestCase
             ->assertSee(__('frontend.bundles_browse_courses'));
     }
 
-    public function test_lms_public_demo_seeder_adds_bundles_block_and_menus_idempotently(): void
+    public function test_demo_seed_command_adds_bundles_block_and_menus_idempotently(): void
     {
+        Storage::fake('public');
+        Storage::fake('local');
+
         $instructor = $this->makeInstructor();
         $course = $this->makeCourse($instructor, 'Seeded Bundle Course', 'seeded-bundle-course');
         $bundle = $this->makeBundle('Seeded Bundle', 'seeded-bundle');
         $bundle->courses()->attach([$course->getKey()]);
 
-        $this->seed(LmsPublicDemoSeeder::class);
-        $this->seed(LmsPublicDemoSeeder::class);
+        $this->artisan('demo:seed')->assertSuccessful();
+        $this->artisan('demo:seed')->assertSuccessful();
 
         $page = Page::home();
         $this->assertNotNull($page);

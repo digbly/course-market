@@ -3,7 +3,6 @@
 namespace Tests\Feature\Frontend;
 
 use App\Support\Lms\PublicRoute;
-use Database\Seeders\LmsPublicDemoSeeder;
 use Digbly\Core\Auth\Models\User;
 use Digbly\Core\Blog\Enums\PostStatus;
 use Digbly\Core\Blog\Models\Post;
@@ -12,6 +11,7 @@ use Digbly\Core\Facades\Setting;
 use Digbly\Core\Models\Pages\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use Modules\Lms\Models\Category;
 use Modules\Lms\Models\Certificate;
 use Modules\Lms\Models\Chapter;
@@ -835,10 +835,13 @@ class PublicLmsTest extends TestCase
             ->assertSee(__('frontend.auth_reset_submit'));
     }
 
-    public function test_lms_public_demo_seeder_is_idempotent(): void
+    public function test_demo_seed_command_is_idempotent(): void
     {
-        $this->seed(LmsPublicDemoSeeder::class);
-        $this->seed(LmsPublicDemoSeeder::class);
+        Storage::fake('public');
+        Storage::fake('local');
+
+        $this->artisan('demo:seed')->assertSuccessful();
+        $this->artisan('demo:seed')->assertSuccessful();
 
         $this->get('/')
             ->assertOk()

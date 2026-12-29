@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Lms;
 
-use Database\Seeders\LmsDemoSeeder;
 use Digbly\Core\Facades\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -18,12 +17,12 @@ class DemoSeederTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_database_seeder_builds_a_working_demo_marketplace_idempotently(): void
+    public function test_demo_seed_command_builds_a_working_demo_marketplace_idempotently(): void
     {
         Storage::fake('public');
         Storage::fake('local');
 
-        $this->seed();
+        $this->artisan('demo:seed')->assertSuccessful();
 
         Setting::set('multiple_language', 'none');
         Setting::set('language', 'en');
@@ -49,7 +48,7 @@ class DemoSeederTest extends TestCase
             ->assertSee($certificate->certificate_number);
 
         $ordersBefore = Order::query()->count();
-        $this->seed(LmsDemoSeeder::class);
+        $this->artisan('demo:seed')->assertSuccessful();
         $this->assertSame($ordersBefore, Order::query()->count());
         $this->assertSame(7, Order::query()->count());
     }
