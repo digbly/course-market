@@ -122,9 +122,9 @@
             <div class="min-w-0 space-y-12">
                 <section id="courses" class="scroll-mt-28 space-y-6">
                     @include('frontend.components.section-heading', [
-                        'eyebrow' => __('frontend.bundles_includes'),
-                        'title' => __('frontend.bundles_included_courses'),
-                        'description' => __('frontend.bundles_included_courses_description'),
+                        'sectionEyebrow' => __('frontend.bundles_includes'),
+                        'sectionTitle' => __('frontend.bundles_included_courses'),
+                        'sectionDescription' => __('frontend.bundles_included_courses_description'),
                     ])
 
                     @if ($includedCourses->isEmpty())
@@ -148,11 +148,11 @@
                 @if ($relatedBundles->isNotEmpty())
                     <section class="space-y-6">
                         @include('frontend.components.section-heading', [
-                            'eyebrow' => __('frontend.bundles'),
-                            'title' => __('frontend.bundles_other'),
-                            'description' => __('frontend.bundles_other_description'),
-                            'actionUrl' => $bundlesUrl,
-                            'actionLabel' => __('frontend.block_view_all_bundles'),
+                            'sectionEyebrow' => __('frontend.bundles'),
+                            'sectionTitle' => __('frontend.bundles_other'),
+                            'sectionDescription' => __('frontend.bundles_other_description'),
+                            'sectionActionUrl' => $bundlesUrl,
+                            'sectionActionLabel' => __('frontend.block_view_all_bundles'),
                         ])
                         <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                             @foreach ($relatedBundles as $related)

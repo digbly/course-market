@@ -28,6 +28,8 @@ trait SeedsPublicSite
     protected function seedSettings(): void
     {
         Setting::set('sitename', 'Course Market');
+        Setting::set('language', 'en');
+        Setting::set('multiple_language', 'prefix');
 
         if (Schema::hasTable('settings')) {
             Setting::locale('en')->set('title', 'Course Market');

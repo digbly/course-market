@@ -7,10 +7,10 @@
 
 <section class="space-y-6">
     @include('frontend.components.section-heading', [
-        'eyebrow' => __('frontend.page_block_testimonials'),
-        'title' => $title,
-        'description' => $description,
-        'align' => 'center',
+        'sectionEyebrow' => __('frontend.page_block_testimonials'),
+        'sectionTitle' => $title,
+        'sectionDescription' => $description,
+        'sectionAlign' => 'center',
     ])
 
     <div class="grid gap-5 md:grid-cols-3">

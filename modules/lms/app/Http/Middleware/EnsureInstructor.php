@@ -2,6 +2,7 @@
 
 namespace Modules\Lms\Http\Middleware;
 
+use App\Support\LocaleUrl;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,7 +18,7 @@ class EnsureInstructor
         $user = Auth::user();
 
         if (! $user) {
-            return redirect()->route('login');
+            return redirect()->to(LocaleUrl::auth('login'));
         }
 
         $isApproved = InstructorProfile::query()
@@ -39,7 +40,7 @@ class EnsureInstructor
             return redirect()->to($applyUrl);
         }
 
-        return redirect()->route('login');
+        return redirect()->to(LocaleUrl::auth('login'));
     }
 
     protected function applyUrl(): ?string

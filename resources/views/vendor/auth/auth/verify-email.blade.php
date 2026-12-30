@@ -1,5 +1,7 @@
 @extends('auth::layouts.auth')
 
+@php $title = __('frontend.auth_verify_title'); @endphp
+
 @section('subtitle')
     <p class="mt-1.5 text-sm text-slate-500">{{ __('frontend.auth_verify_description', ['email' => $email ?? '']) }}</p>
 @endsection
@@ -16,7 +18,7 @@
                 @include('frontend.components.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
             </a>
 
-            <form method="POST" action="{{ route('verification.send') }}">
+            <form method="POST" action="{{ \App\Support\LocaleUrl::auth('verification.send') }}">
                 @csrf
                 <button type="submit" class="btn-secondary w-full">
                     @include('frontend.components.icon', ['name' => 'refresh', 'class' => 'h-4 w-4'])

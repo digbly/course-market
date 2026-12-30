@@ -112,6 +112,10 @@
                         </div>
                     @endif
 
+                    <div class="mb-4 flex justify-end">
+                        @include('frontend.components.language-switcher', ['variant' => 'inline'])
+                    </div>
+
                     <div class="card-surface p-6 sm:p-8">
                         @if (! empty($title))
                             <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">{{ $title }}</h1>

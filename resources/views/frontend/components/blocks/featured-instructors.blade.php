@@ -8,11 +8,11 @@
 
 <section class="space-y-6">
     @include('frontend.components.section-heading', [
-        'eyebrow' => __('frontend.instructors'),
-        'title' => $title,
-        'description' => $description,
-        'actionUrl' => \App\Support\Lms\PublicRoute::url('instructors.index', [], 'instructors'),
-        'actionLabel' => __('frontend.block_view_all_instructors'),
+        'sectionEyebrow' => __('frontend.instructors'),
+        'sectionTitle' => $title,
+        'sectionDescription' => $description,
+        'sectionActionUrl' => \App\Support\Lms\PublicRoute::url('instructors.index', [], 'instructors'),
+        'sectionActionLabel' => __('frontend.block_view_all_instructors'),
     ])
 
     @if (count($instructors) === 0)

@@ -1,5 +1,7 @@
 @extends('auth::layouts.auth')
 
+@php $title = __('frontend.auth_register_title'); @endphp
+
 @section('subtitle')
     <p class="mt-1.5 text-sm text-slate-500">{{ __('frontend.auth_register_subtitle') }}</p>
 @endsection
@@ -11,7 +13,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('register') }}" class="space-y-4" x-data="{ showPassword: false }" novalidate>
+    <form method="POST" action="{{ \App\Support\LocaleUrl::auth('register') }}" class="space-y-4" x-data="{ showPassword: false }" novalidate>
         @csrf
 
         <div>
@@ -104,6 +106,6 @@
 
     <p class="mt-6 text-center text-sm text-slate-500">
         {{ __('frontend.auth_has_account') }}
-        <a href="{{ route('login') }}" class="font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_sign_in') }}</a>
+        <a href="{{ \App\Support\LocaleUrl::auth('login') }}" class="font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_sign_in') }}</a>
     </p>
 @endsection

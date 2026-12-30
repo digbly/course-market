@@ -100,7 +100,7 @@
                 </span>
                 <span class="text-lg font-extrabold tracking-tight text-white">{{ $siteName }}</span>
             </a>
-            <p class="mt-4 max-w-sm text-sm leading-6 text-slate-400">{{ $footerText }}</p>
+            <p class="mt-4 max-w-sm text-sm leading-6 text-slate-300">{{ $footerText }}</p>
 
             @if (count($socials) > 0)
                 <div class="mt-5">
@@ -158,7 +158,7 @@
                 @if ($email !== '')
                     <li class="flex items-start gap-2">
                         @include('frontend.components.icon', ['name' => 'mail', 'class' => 'mt-0.5 h-4 w-4 shrink-0 text-brand-300'])
-                        <span><span class="block text-xs uppercase tracking-wide text-slate-500">{{ $messages['email_label'] }}</span>
+                        <span><span class="block text-xs uppercase tracking-wide text-slate-300">{{ $messages['email_label'] }}</span>
                             <a href="mailto:{{ $email }}" class="hover:text-white">{{ $email }}</a>
                         </span>
                     </li>
@@ -166,7 +166,7 @@
                 @if ($phone !== '')
                     <li class="flex items-start gap-2">
                         @include('frontend.components.icon', ['name' => 'phone', 'class' => 'mt-0.5 h-4 w-4 shrink-0 text-brand-300'])
-                        <span><span class="block text-xs uppercase tracking-wide text-slate-500">{{ $messages['phone_label'] }}</span>
+                        <span><span class="block text-xs uppercase tracking-wide text-slate-300">{{ $messages['phone_label'] }}</span>
                             <a href="tel:{{ $phoneTel }}" class="hover:text-white">{{ $phone }}</a>
                         </span>
                     </li>
@@ -174,7 +174,7 @@
                 @if ($address !== '')
                     <li class="flex items-start gap-2">
                         @include('frontend.components.icon', ['name' => 'map-pin', 'class' => 'mt-0.5 h-4 w-4 shrink-0 text-brand-300'])
-                        <span><span class="block text-xs uppercase tracking-wide text-slate-500">{{ $messages['address_label'] }}</span>
+                        <span><span class="block text-xs uppercase tracking-wide text-slate-300">{{ $messages['address_label'] }}</span>
                             {{ $address }}
                         </span>
                     </li>
@@ -184,7 +184,7 @@
     </div>
 
     <div class="border-t border-white/10">
-        <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>&copy; {{ date('Y') }} {{ $siteName }}. {{ $footerNote }}</p>
             <p class="inline-flex items-center gap-1.5">
                 @include('frontend.components.icon', ['name' => 'shield', 'class' => 'h-3.5 w-3.5 text-brand-300'])

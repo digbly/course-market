@@ -672,10 +672,11 @@
         @if ($relatedCourses->isNotEmpty())
             <section class="mt-14 space-y-6">
                 @include('frontend.components.section-heading', [
-                    'eyebrow' => __('frontend.courses'),
-                    'title' => __('frontend.related_courses'),
-                    'actionUrl' => \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses'),
-                    'actionLabel' => __('frontend.block_view_all_courses'),
+                    'sectionEyebrow' => __('frontend.courses'),
+                    'sectionTitle' => __('frontend.related_courses'),
+                    'sectionDescription' => null,
+                    'sectionActionUrl' => \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses'),
+                    'sectionActionLabel' => __('frontend.block_view_all_courses'),
                 ])
                 <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($relatedCourses as $related)

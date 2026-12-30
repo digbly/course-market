@@ -3,10 +3,10 @@
     $url = $item['url'] ?? null;
     $target = $item['target'] ?? null;
 
-    // A menu destination is internal only when it is a root-relative path or an
-    // in-page anchor; anything else (absolute, protocol-relative, mailto:, tel:)
-    // leaves the site and uses a plain anchor.
-    $isInternal = is_string($url) && $url !== '' && (str_starts_with($url, '/') || str_starts_with($url, '#'));
+    // Menu destinations may be stored as root-relative paths; keep the active
+    // locale prefix on internal links. External links keep opening in a new tab.
+    $url = \App\Support\LocaleUrl::localizePath($url);
+    $isInternal = \App\Support\LocaleUrl::isInternal($url);
 @endphp
 @if (! is_string($url) || $url === '')
     <span class="{{ $class }}">{{ $label }}</span>

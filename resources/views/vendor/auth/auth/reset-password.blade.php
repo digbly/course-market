@@ -1,9 +1,9 @@
 @extends('auth::layouts.auth')
 
 @if (empty($token))
-    @php($title = __('frontend.auth_invalid_link_title'))
+    @php $title = __('frontend.auth_invalid_link_title'); @endphp
 @else
-    @php($title = __('frontend.auth_reset_title'))
+    @php $title = __('frontend.auth_reset_title'); @endphp
 @endif
 
 @section('subtitle')
@@ -16,8 +16,8 @@
             <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
                 @include('frontend.components.icon', ['name' => 'alert', 'class' => 'h-7 w-7'])
             </span>
-            <a href="{{ route('password.request') }}" class="btn-primary w-full">{{ __('frontend.auth_forgot_title') }}</a>
-            <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-brand-700">
+            <a href="{{ \App\Support\LocaleUrl::auth('password.request') }}" class="btn-primary w-full">{{ __('frontend.auth_forgot_title') }}</a>
+            <a href="{{ \App\Support\LocaleUrl::auth('login') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-brand-700">
                 @include('frontend.components.icon', ['name' => 'arrow-left', 'class' => 'h-3.5 w-3.5'])
                 {{ __('frontend.auth_back_to_login') }}
             </a>
@@ -29,7 +29,7 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('password.update') }}" class="space-y-4" x-data="{ showPassword: false }" novalidate>
+        <form method="POST" action="{{ \App\Support\LocaleUrl::auth('password.update') }}" class="space-y-4" x-data="{ showPassword: false }" novalidate>
             @csrf
             <input type="hidden" name="token" value="{{ old('token', $token) }}">
 
@@ -103,7 +103,7 @@
         </form>
 
         <div class="mt-6 text-center">
-            <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-brand-700">
+            <a href="{{ \App\Support\LocaleUrl::auth('login') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-brand-700">
                 @include('frontend.components.icon', ['name' => 'arrow-left', 'class' => 'h-3.5 w-3.5'])
                 {{ __('frontend.auth_cancel_login') }}
             </a>

@@ -175,18 +175,21 @@ class BlockData
         $rows = Course::query()
             ->published()
             ->whereIn('instructor_id', $userIds)
-            ->selectRaw('instructor_id, COUNT(*) as courses_count, COALESCE(SUM(enrollment_count), 0) as students_count, COALESCE(AVG(rating_avg), 0) as rating_avg, COALESCE(SUM(rating_count), 0) as rating_count')
+            ->selectRaw('instructor_id, COUNT(*) as courses_count, COALESCE(SUM(enrollment_count), 0) as students_count, COALESCE(SUM(rating_avg * rating_count), 0) as rating_weighted_sum, COALESCE(SUM(rating_count), 0) as rating_count')
             ->groupBy('instructor_id')
             ->get();
 
         $stats = [];
 
         foreach ($rows as $row) {
+            $ratingCount = (int) $row->rating_count;
+            $weightedSum = (float) $row->rating_weighted_sum;
+
             $stats[(string) $row->instructor_id] = [
                 'courses' => (int) $row->courses_count,
                 'students' => (int) $row->students_count,
-                'rating' => round((float) $row->rating_avg, 2),
-                'rating_count' => (int) $row->rating_count,
+                'rating' => $ratingCount > 0 ? round($weightedSum / $ratingCount, 2) : 0.0,
+                'rating_count' => $ratingCount,
             ];
         }
 

@@ -7,11 +7,11 @@
 
 <section class="space-y-6">
     @include('frontend.components.section-heading', [
-        'eyebrow' => __('frontend.categories'),
-        'title' => $title,
-        'description' => $description,
-        'actionUrl' => \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses'),
-        'actionLabel' => __('frontend.block_view_all_courses'),
+        'sectionEyebrow' => __('frontend.categories'),
+        'sectionTitle' => $title,
+        'sectionDescription' => $description,
+        'sectionActionUrl' => \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses'),
+        'sectionActionLabel' => __('frontend.block_view_all_courses'),
     ])
 
     @if (count($categories) === 0)

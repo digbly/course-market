@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Frontend;
 
+use App\Support\Lms\BlockData;
 use App\Support\Lms\PublicRoute;
 use Digbly\Core\Auth\Models\User;
 use Digbly\Core\Blog\Enums\PostStatus;
@@ -628,6 +629,45 @@ class PublicLmsTest extends TestCase
 
         $this->get('/instructors/john-hidden')->assertNotFound();
         $this->get('/instructors/does-not-exist')->assertNotFound();
+    }
+
+    public function test_instructor_stats_weight_ratings_by_review_count(): void
+    {
+        $instructor = $this->makeInstructor(['name' => 'Alex Morgan'], [
+            'display_name' => 'Alex Morgan',
+            'slug' => 'alex-morgan',
+        ]);
+
+        $category = $this->makeCategory('Development', 'development');
+
+        $this->makeCourse($instructor, $category, 'Rated Course', 'rated-course', [
+            'rating_avg' => 4.5,
+            'rating_count' => 2,
+        ]);
+        $this->makeCourse($instructor, $category, 'Unrated Course', 'unrated-course', [
+            'rating_avg' => 0,
+            'rating_count' => 0,
+        ]);
+        $this->makeCourse($instructor, $category, 'Perfect Course', 'perfect-course', [
+            'rating_avg' => 5,
+            'rating_count' => 1,
+        ]);
+
+        $stats = app(BlockData::class)->instructorStats([(string) $instructor->user_id]);
+
+        $this->assertSame(3, $stats[(string) $instructor->user_id]['courses']);
+        $this->assertSame(4.67, $stats[(string) $instructor->user_id]['rating']);
+        $this->assertSame(3, $stats[(string) $instructor->user_id]['rating_count']);
+
+        $this->get('/instructors')
+            ->assertOk()
+            ->assertSee('4.7')
+            ->assertSee('(3)');
+
+        $this->get('/instructors/alex-morgan')
+            ->assertOk()
+            ->assertSee('4.7')
+            ->assertSee('(3)');
     }
 
     public function test_pricing_shows_active_subscription_plans(): void

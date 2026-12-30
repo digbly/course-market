@@ -106,7 +106,7 @@
                         <div class="flex justify-between border-t border-slate-100 pt-3 text-base"><dt class="font-semibold text-slate-900">{{ __('lms_commerce.fields.total') }}</dt><dd class="font-bold text-slate-900">{{ $money((int) $summary['total']) }}</dd></div>
                     </dl>
 
-                    <a href="{{ auth()->check() ? lms_route('checkout.show') : route('login') }}" class="mt-5 flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500">
+                    <a href="{{ auth()->check() ? lms_route('checkout.show') : \App\Support\LocaleUrl::auth('login') }}" class="mt-5 flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-500">
                         {{ auth()->check() ? __('lms_commerce.cart.checkout') : __('lms_commerce.cart.login_to_checkout') }}
                     </a>
                     @guest

@@ -114,6 +114,8 @@ return [
     'toggle_menu' => 'Mở/đóng menu',
     'close' => 'Đóng',
     'menu' => 'Menu',
+    'language_switcher_label' => 'Ngôn ngữ',
+    'switch_language_to' => 'Chuyển sang ngôn ngữ :language',
     'primary_nav_label' => 'Điều hướng chính',
     'mobile_nav_label' => 'Điều hướng di động',
     'footer_nav_label' => 'Điều hướng chân trang',

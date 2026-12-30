@@ -1,5 +1,7 @@
 @extends('auth::layouts.auth')
 
+@php $title = __('frontend.auth_login_title'); @endphp
+
 @section('subtitle')
     <p class="mt-1.5 text-sm text-slate-500">{{ __('frontend.auth_login_subtitle') }}</p>
 @endsection
@@ -11,7 +13,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('login.attempt') }}" class="space-y-4" x-data="{ showPassword: false }" novalidate>
+    <form method="POST" action="{{ \App\Support\LocaleUrl::auth('login.attempt') }}" class="space-y-4" x-data="{ showPassword: false }" novalidate>
         @csrf
         <input type="hidden" name="redirect" value="{{ old('redirect', $redirect ?? '') }}">
 
@@ -35,7 +37,7 @@
         <div>
             <div class="mb-1.5 flex items-center justify-between gap-2">
                 <label for="login-password" class="!mb-0 field-label">{{ __('frontend.auth_password_label') }}</label>
-                <a href="{{ route('password.request') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_forgot_password') }}</a>
+                <a href="{{ \App\Support\LocaleUrl::auth('password.request') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_forgot_password') }}</a>
             </div>
             <div class="relative">
                 <input
@@ -91,7 +93,7 @@
                             $providerParams['redirect'] = $redirect;
                         }
                     @endphp
-                    <a href="{{ route('social.redirect', $providerParams) }}" class="btn-secondary w-full !py-2 !text-xs">
+                    <a href="{{ \App\Support\LocaleUrl::auth('social.redirect', $providerParams) }}" class="btn-secondary w-full !py-2 !text-xs">
                         {{ $provider['label'] }}
                     </a>
                 @endforeach
@@ -101,6 +103,6 @@
 
     <p class="mt-6 text-center text-sm text-slate-500">
         {{ __('frontend.auth_no_account') }}
-        <a href="{{ route('register') }}" class="font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_create_account') }}</a>
+        <a href="{{ \App\Support\LocaleUrl::auth('register') }}" class="font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_create_account') }}</a>
     </p>
 @endsection

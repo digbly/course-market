@@ -9,11 +9,11 @@
 
 <section class="space-y-6">
     @include('frontend.components.section-heading', [
-        'eyebrow' => __('frontend.blog'),
-        'title' => $title,
-        'description' => $description,
-        'actionUrl' => $url,
-        'actionLabel' => $urlLabel,
+        'sectionEyebrow' => __('frontend.blog'),
+        'sectionTitle' => $title,
+        'sectionDescription' => $description,
+        'sectionActionUrl' => $url,
+        'sectionActionLabel' => $urlLabel,
     ])
 
     @if (count($posts) === 0)

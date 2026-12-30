@@ -43,7 +43,10 @@ Route::prefix('{locale}')
     ->where(['locale' => '[A-Za-z]{2,3}([_-][A-Za-z]{2,4})?'])
     ->middleware(SetLocale::class)
     ->name('frontend.locale.')
-    ->group($frontendRoutes);
+    ->group(function () use ($frontendRoutes): void {
+        require __DIR__.'/frontend/auth.php';
+        $frontendRoutes();
+    });
 
 Route::middleware(SetLocale::class)
     ->name('frontend.')

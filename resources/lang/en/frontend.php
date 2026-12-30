@@ -114,6 +114,8 @@ return [
     'toggle_menu' => 'Toggle menu',
     'close' => 'Close',
     'menu' => 'Menu',
+    'language_switcher_label' => 'Language',
+    'switch_language_to' => 'Switch language to :language',
     'primary_nav_label' => 'Primary navigation',
     'mobile_nav_label' => 'Mobile navigation',
     'footer_nav_label' => 'Footer navigation',
