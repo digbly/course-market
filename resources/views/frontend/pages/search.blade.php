@@ -71,9 +71,9 @@
                 <div class="flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h2 class="text-xl font-extrabold tracking-tight text-slate-900">{{ __('frontend.search_courses_section') }}</h2>
-                        <p class="text-sm text-slate-500">{{ __('frontend.search_courses_count', ['count' => $coursesTotal]) }}</p>
+                        <p class="text-sm text-slate-500">{{ trans_choice('frontend.search_courses_count', $coursesTotal) }}</p>
                     </div>
-                    <a href="{{ \App\Support\Lms\PublicRoute::url('courses.index', ['q' => $search], 'courses?q='.urlencode($search)) }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
+                    <a href="{{ \App\Support\Lms\PublicRoute::url('courses.index', ['q' => $search], 'courses?q='.urlencode($search)) }}" class="inline-flex min-h-6 items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
                         {{ __('frontend.search_view_all_courses') }}
                         @include('frontend.components.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
                     </a>
@@ -91,9 +91,9 @@
                 <div class="flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <h2 class="text-xl font-extrabold tracking-tight text-slate-900">{{ __('frontend.search_posts_section') }}</h2>
-                        <p class="text-sm text-slate-500">{{ __('frontend.search_posts_count', ['count' => $postsTotal]) }}</p>
+                        <p class="text-sm text-slate-500">{{ trans_choice('frontend.search_posts_count', $postsTotal) }}</p>
                     </div>
-                    <a href="{{ \App\Support\Lms\PublicRoute::url('blog.index', [], 'blog') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
+                    <a href="{{ \App\Support\Lms\PublicRoute::url('blog.index', [], 'blog') }}" class="inline-flex min-h-6 items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
                         {{ __('frontend.search_view_all_posts') }}
                         @include('frontend.components.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
                     </a>

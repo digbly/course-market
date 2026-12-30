@@ -46,7 +46,7 @@
                 <a href="{{ \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses') }}" class="btn-primary mt-5">{{ __('frontend.instructor_empty_cta') }}</a>
             </div>
         @else
-            <p class="mb-5 text-sm font-semibold text-slate-600">{{ __('frontend.courses_found', ['count' => $instructors->total()]) }}</p>
+            <p class="mb-5 text-sm font-semibold text-slate-600">{{ trans_choice('frontend.instructors_found', $instructors->total()) }}</p>
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 @foreach ($instructors as $instructor)
                     @include('frontend.components.instructor-card', [

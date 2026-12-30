@@ -58,9 +58,9 @@
 
     <div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
         <nav class="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-500" aria-label="{{ __('frontend.breadcrumb_label') }}">
-            <a href="{{ home_url() }}" class="hover:text-brand-700">{{ __('frontend.home') }}</a>
+            <a href="{{ home_url() }}" class="inline-flex min-h-6 items-center hover:text-brand-700">{{ __('frontend.home') }}</a>
             @include('frontend.components.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5 text-slate-300'])
-            <a href="{{ $bundlesUrl }}" class="hover:text-brand-700">{{ __('frontend.bundles') }}</a>
+            <a href="{{ $bundlesUrl }}" class="inline-flex min-h-6 items-center hover:text-brand-700">{{ __('frontend.bundles') }}</a>
             @include('frontend.components.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5 text-slate-300'])
             <span class="min-w-0 truncate font-semibold text-slate-800">{{ $name }}</span>
         </nav>
@@ -97,11 +97,11 @@
                     <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
                         <span class="inline-flex items-center gap-1.5">
                             @include('frontend.components.icon', ['name' => 'book-open', 'class' => 'h-4 w-4 text-brand-600'])
-                            {{ __('frontend.bundles_course_count', ['count' => $coursesCount]) }}
+                            {{ trans_choice('frontend.bundles_course_count', $coursesCount) }}
                         </span>
                         <span class="inline-flex items-center gap-1.5">
                             @include('frontend.components.icon', ['name' => 'file-text', 'class' => 'h-4 w-4 text-brand-600'])
-                            {{ __('frontend.lessons_count', ['count' => $lessonsCount]) }}
+                            {{ trans_choice('frontend.lessons_count', $lessonsCount) }}
                         </span>
                         <span class="inline-flex items-center gap-1.5">
                             @include('frontend.components.icon', ['name' => 'clock', 'class' => 'h-4 w-4 text-brand-600'])
@@ -174,7 +174,7 @@
                                 @else
                                     <span class="text-2xl font-black tracking-tight text-slate-900">{{ lms_money($price) }}</span>
                                     @if ($compareAt > $price)
-                                        <span class="text-sm font-medium text-slate-400 line-through" aria-label="{{ __('frontend.original_price') }}">{{ lms_money($compareAt) }}</span>
+                                        <span class="text-sm font-medium text-slate-400 line-through"><span class="sr-only">{{ __('frontend.original_price') }}: </span>{{ lms_money($compareAt) }}</span>
                                     @endif
                                 @endif
                             </div>
@@ -220,7 +220,7 @@
                             <ul class="mt-3 space-y-2.5 text-sm text-slate-600">
                                 <li class="flex items-center gap-2.5">
                                     <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'book-open', 'class' => 'h-4 w-4'])</span>
-                                    <span>{{ __('frontend.bundles_courses_included', ['count' => $coursesCount]) }}</span>
+                                    <span>{{ trans_choice('frontend.bundles_courses_included', $coursesCount) }}</span>
                                 </li>
                                 <li class="flex items-center gap-2.5">
                                     <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'file-text', 'class' => 'h-4 w-4'])</span>

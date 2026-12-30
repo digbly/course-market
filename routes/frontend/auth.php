@@ -1,11 +1,11 @@
 <?php
 
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LoginController as TemplateLoginController;
-use Digbly\Core\Auth\Http\Controllers\Web\EmailVerificationController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use Digbly\Core\Auth\Http\Controllers\Web\ForgotPasswordController;
 use Digbly\Core\Auth\Http\Controllers\Web\LoginController;
-use Digbly\Core\Auth\Http\Controllers\Web\RegisterController;
-use Digbly\Core\Auth\Http\Controllers\Web\ResetPasswordController;
 use Digbly\Core\Auth\Http\Controllers\Web\SocialLoginController;
 use Illuminate\Support\Facades\Route;
 
@@ -47,7 +47,7 @@ Route::middleware('guest:web')->group(function () {
         ->name('social.callback');
 });
 
-Route::post('logout', [LoginController::class, 'logout'])->name('logout');
+Route::post('logout', [TemplateLoginController::class, 'logout'])->name('logout');
 
 Route::middleware('auth:web')->group(function () {
     Route::get('email/verify', [EmailVerificationController::class, 'notice'])->name('verification.notice');

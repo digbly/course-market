@@ -18,9 +18,9 @@
 
     <div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
         <nav class="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-500" aria-label="{{ __('frontend.breadcrumb_label') }}">
-            <a href="{{ home_url() }}" class="hover:text-brand-700">{{ __('frontend.home') }}</a>
+            <a href="{{ home_url() }}" class="inline-flex min-h-6 items-center hover:text-brand-700">{{ __('frontend.home') }}</a>
             @include('frontend.components.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5 text-slate-300'])
-            <a href="{{ \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses') }}" class="hover:text-brand-700">{{ __('frontend.courses') }}</a>
+            <a href="{{ \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses') }}" class="inline-flex min-h-6 items-center hover:text-brand-700">{{ __('frontend.courses') }}</a>
             @include('frontend.components.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5 text-slate-300'])
             <span class="font-semibold text-slate-800">{{ $heading ?? '' }}</span>
         </nav>
@@ -36,7 +36,7 @@
                     @if (! empty($subheading))
                         <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">{{ $subheading }}</p>
                     @endif
-                    <p class="mt-2 text-sm font-semibold text-brand-700">{{ __('frontend.category_courses_count', ['count' => $total]) }}</p>
+                    <p class="mt-2 text-sm font-semibold text-brand-700">{{ trans_choice('frontend.category_courses_count', $total) }}</p>
                 </div>
             </div>
 
@@ -98,7 +98,7 @@
             <div class="min-w-0">
                 <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
                     <h2 class="text-lg font-extrabold tracking-tight text-slate-900">{{ __('frontend.category_courses_title', ['name' => $heading]) }}</h2>
-                    <p class="text-sm font-semibold text-slate-600">{{ __('frontend.courses_found', ['count' => $total]) }}</p>
+                    <p class="text-sm font-semibold text-slate-600">{{ trans_choice('frontend.courses_found', $total) }}</p>
                 </div>
 
                 @if ($total === 0)

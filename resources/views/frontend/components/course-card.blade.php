@@ -47,7 +47,7 @@
         </div>
 
         <h3 class="text-base font-bold leading-snug tracking-tight text-slate-900">
-            <a href="{{ $url }}" class="transition-colors hover:text-brand-700">{{ $name }}</a>
+            <a href="{{ $url }}" class="inline-block py-1 transition-colors hover:text-brand-700">{{ $name }}</a>
         </h3>
 
         @if ($course->displayShortDescription())
@@ -60,7 +60,7 @@
                     {{ mb_strtoupper(mb_substr($instructorName, 0, 1)) }}
                 </span>
                 @if ($instructorUrl)
-                    <a href="{{ $instructorUrl }}" class="truncate font-medium text-slate-600 hover:text-brand-700">{{ $instructorName }}</a>
+                    <a href="{{ $instructorUrl }}" class="inline-block max-w-full truncate py-1 font-medium text-slate-600 hover:text-brand-700">{{ $instructorName }}</a>
                 @else
                     <span class="truncate font-medium text-slate-600">{{ $instructorName }}</span>
                 @endif
@@ -92,7 +92,7 @@
                 @else
                     <span class="text-base font-extrabold text-slate-900">{{ lms_money($effective) }}</span>
                     @if ($list > $effective)
-                        <span class="text-xs font-medium text-slate-400 line-through" aria-label="{{ __('frontend.original_price') }}">{{ lms_money($list) }}</span>
+                        <span class="text-xs font-medium text-slate-400 line-through"><span class="sr-only">{{ __('frontend.original_price') }}: </span>{{ lms_money($list) }}</span>
                     @endif
                 @endif
             </div>

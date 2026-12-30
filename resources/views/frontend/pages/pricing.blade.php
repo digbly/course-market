@@ -8,6 +8,7 @@
     @php
         $plans = $plans ?? collect();
         $planCourseCounts = $planCourseCounts ?? [];
+        $planFeatures = $planFeatures ?? [];
         $hasCartRoute = $hasCartRoute ?? false;
         $faqItems = __('frontend.pricing_faq_items');
         $faqItems = is_array($faqItems) ? $faqItems : [];
@@ -38,7 +39,7 @@
                         $everyLabel = (int) $plan->interval_count > 1
                             ? __('frontend.interval_every', ['count' => (int) $plan->interval_count, 'interval' => $interval])
                             : $interval;
-                        $features = is_array($plan->features) ? $plan->features : [];
+                        $features = $planFeatures[(string) $plan->getKey()] ?? [];
                         $courseCount = (int) ($planCourseCounts[(string) $plan->getKey()] ?? 0);
                     @endphp
                     <div class="relative flex h-full flex-col rounded-2xl border p-6 sm:p-7 {{ $isFeatured ? 'border-brand-300 bg-white shadow-xl shadow-brand-900/10 lg:-mt-3 lg:mb-3' : 'border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.03]' }}">
@@ -77,7 +78,7 @@
                                     <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                                         @include('frontend.components.icon', ['name' => 'check', 'class' => 'h-3 w-3'])
                                     </span>
-                                    <span>{{ $plan->is_all_courses ? __('frontend.pricing_all_courses') : __('frontend.pricing_courses_count', ['count' => $courseCount]) }}</span>
+                                    <span>{{ $plan->is_all_courses ? __('frontend.pricing_all_courses') : trans_choice('frontend.pricing_courses_count', $courseCount) }}</span>
                                 </li>
                                 @if ($plan->community_access)
                                     <li class="flex items-start gap-2.5">
@@ -87,18 +88,13 @@
                                         <span>{{ __('frontend.pricing_community_access') }}</span>
                                     </li>
                                 @endif
-                                @foreach ($features as $feature)
-                                    @php
-                                        $featureText = is_array($feature) ? ($feature['text'] ?? $feature['title'] ?? $feature['name'] ?? '') : (string) $feature;
-                                    @endphp
-                                    @if ($featureText !== '')
-                                        <li class="flex items-start gap-2.5">
-                                            <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                                                @include('frontend.components.icon', ['name' => 'check', 'class' => 'h-3 w-3'])
-                                            </span>
-                                            <span>{{ $featureText }}</span>
-                                        </li>
-                                    @endif
+                                @foreach ($features as $featureText)
+                                    <li class="flex items-start gap-2.5">
+                                        <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                                            @include('frontend.components.icon', ['name' => 'check', 'class' => 'h-3 w-3'])
+                                        </span>
+                                        <span>{{ $featureText }}</span>
+                                    </li>
                                 @endforeach
                             </ul>
                         </div>

@@ -80,12 +80,12 @@
 @section('content')
     <div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
         <nav class="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-500" aria-label="{{ __('frontend.breadcrumb_label') }}">
-            <a href="{{ home_url() }}" class="hover:text-brand-700">{{ __('frontend.home') }}</a>
+            <a href="{{ home_url() }}" class="inline-flex min-h-6 items-center hover:text-brand-700">{{ __('frontend.home') }}</a>
             @include('frontend.components.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5 text-slate-300'])
-            <a href="{{ \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses') }}" class="hover:text-brand-700">{{ __('frontend.courses') }}</a>
+            <a href="{{ \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses') }}" class="inline-flex min-h-6 items-center hover:text-brand-700">{{ __('frontend.courses') }}</a>
             @if ($category)
                 @include('frontend.components.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5 text-slate-300'])
-                <a href="{{ \App\Support\Lms\PublicRoute::url('categories.show', ['slug' => ($category->translated()?->slug ?? "")], 'categories/'.($category->translated()?->slug ?? "")) }}" class="hover:text-brand-700">{{ $category->displayName() }}</a>
+                <a href="{{ \App\Support\Lms\PublicRoute::url('categories.show', ['slug' => ($category->translated()?->slug ?? "")], 'categories/'.($category->translated()?->slug ?? "")) }}" class="inline-flex min-h-6 items-center hover:text-brand-700">{{ $category->displayName() }}</a>
             @endif
             @include('frontend.components.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5 text-slate-300'])
             <span class="min-w-0 truncate font-semibold text-slate-800">{{ $name }}</span>
@@ -225,7 +225,7 @@
                     <div class="flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <h2 class="text-xl font-extrabold tracking-tight text-slate-900">{{ __('frontend.curriculum') }}</h2>
-                            <p class="mt-1 text-sm text-slate-500">{{ __('frontend.chapters_count', ['count' => $chaptersCount]) }} · {{ __('frontend.lessons_count', ['count' => (int) $lessonsCount]) }}</p>
+                            <p class="mt-1 text-sm text-slate-500">{{ trans_choice('frontend.chapters_count', $chaptersCount) }} · {{ trans_choice('frontend.lessons_count', (int) $lessonsCount) }}</p>
                         </div>
                         @if ($hasAccess && $hasLearnRoute)
                             <a href="{{ \App\Support\Lms\PublicRoute::url('student.learn', ['course' => $course->getKey()], 'student/courses/'.$course->getKey().'/learn') }}" class="btn-primary !py-2 !text-xs">
@@ -252,7 +252,7 @@
                                         @endif
                                     </span>
                                     <span class="flex shrink-0 items-center gap-3 text-xs font-medium text-slate-500">
-                                        {{ __('frontend.lessons_in_chapter', ['count' => $chapterLessons->count()]) }}
+                                        {{ trans_choice('frontend.lessons_in_chapter', $chapterLessons->count()) }}
                                         @if ($chapterMinutes > 0)
                                             · {{ lms_duration($chapterMinutes) }}
                                         @endif
@@ -381,7 +381,7 @@
                                         <span class="min-w-0">
                                             <span class="block truncate text-sm font-semibold text-slate-800">{{ $coName }}</span>
                                             @if ($coProfile?->isApproved())
-                                                <a href="{{ \App\Support\Lms\PublicRoute::url('instructors.show', ['slug' => $coProfile->slug], 'instructors/'.$coProfile->slug) }}" class="text-xs text-brand-600 hover:text-brand-700">{{ __('frontend.view_profile') }}</a>
+                                                <a href="{{ \App\Support\Lms\PublicRoute::url('instructors.show', ['slug' => $coProfile->slug], 'instructors/'.$coProfile->slug) }}" class="inline-flex min-h-6 items-center text-xs text-brand-600 hover:text-brand-700">{{ __('frontend.view_profile') }}</a>
                                             @endif
                                         </span>
                                     </div>
@@ -403,10 +403,10 @@
                             <div class="mt-1 flex justify-center sm:justify-start">
                                 @include('frontend.components.rating', ['rating' => (float) $course->rating_avg, 'count' => null, 'showValue' => false])
                             </div>
-                            <p class="mt-1.5 text-xs text-slate-500">{{ __('frontend.based_on_reviews', ['count' => $reviewTotal]) }}</p>
+                            <p class="mt-1.5 text-xs text-slate-500">{{ trans_choice('frontend.based_on_reviews', $reviewTotal) }}</p>
                         </div>
 
-                        <div class="space-y-2" aria-label="{{ __('frontend.review_distribution') }}">
+                        <div class="space-y-2" role="group" aria-label="{{ __('frontend.review_distribution') }}">
                             @for ($star = 5; $star >= 1; $star--)
                                 @php
                                     $count = (int) ($distribution[$star] ?? $distribution[(string) $star] ?? 0);
@@ -546,7 +546,7 @@
                             @else
                                 <span class="text-2xl font-black tracking-tight text-slate-900">{{ lms_money($effective) }}</span>
                                 @if ($list > $effective)
-                                    <span class="text-sm font-medium text-slate-400 line-through" aria-label="{{ __('frontend.original_price') }}">{{ lms_money($list) }}</span>
+                                    <span class="text-sm font-medium text-slate-400 line-through"><span class="sr-only">{{ __('frontend.original_price') }}: </span>{{ lms_money($list) }}</span>
                                     <span class="chip bg-rose-50 text-rose-600">{{ __('frontend.discount_off', ['percent' => $discount]) }}</span>
                                 @endif
                             @endif
@@ -620,40 +620,54 @@
                         @endif
 
                         <dl class="space-y-2.5 border-t border-slate-100 pt-4 text-sm">
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'clock', 'class' => 'h-4 w-4'])</span>
+                            <div>
                                 <dt class="sr-only">{{ __('frontend.duration') }}</dt>
-                                <dd class="text-slate-600">{{ lms_duration((int) $course->duration_minutes) }}</dd>
+                                <dd class="flex items-center gap-2.5 text-slate-600">
+                                    <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'clock', 'class' => 'h-4 w-4'])</span>
+                                    <span>{{ lms_duration((int) $course->duration_minutes) }}</span>
+                                </dd>
                             </div>
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'book-open', 'class' => 'h-4 w-4'])</span>
+                            <div>
                                 <dt class="sr-only">{{ __('frontend.lessons') }}</dt>
-                                <dd class="text-slate-600">{{ __('frontend.lessons_count', ['count' => (int) $lessonsCount]) }}</dd>
+                                <dd class="flex items-center gap-2.5 text-slate-600">
+                                    <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'book-open', 'class' => 'h-4 w-4'])</span>
+                                    <span>{{ trans_choice('frontend.lessons_count', (int) $lessonsCount) }}</span>
+                                </dd>
                             </div>
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'bar-chart', 'class' => 'h-4 w-4'])</span>
+                            <div>
                                 <dt class="sr-only">{{ __('frontend.level') }}</dt>
-                                <dd class="text-slate-600">{{ $levelLabel }}</dd>
+                                <dd class="flex items-center gap-2.5 text-slate-600">
+                                    <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'bar-chart', 'class' => 'h-4 w-4'])</span>
+                                    <span>{{ $levelLabel }}</span>
+                                </dd>
                             </div>
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'globe', 'class' => 'h-4 w-4'])</span>
+                            <div>
                                 <dt class="sr-only">{{ __('frontend.language') }}</dt>
-                                <dd class="text-slate-600">{{ strtoupper((string) $course->language) }}</dd>
+                                <dd class="flex items-center gap-2.5 text-slate-600">
+                                    <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'globe', 'class' => 'h-4 w-4'])</span>
+                                    <span>{{ strtoupper((string) $course->language) }}</span>
+                                </dd>
                             </div>
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'users', 'class' => 'h-4 w-4'])</span>
+                            <div>
                                 <dt class="sr-only">{{ __('frontend.students') }}</dt>
-                                <dd class="text-slate-600">{{ number_format((int) $course->enrollment_count) }} {{ __('frontend.students') }}</dd>
+                                <dd class="flex items-center gap-2.5 text-slate-600">
+                                    <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'users', 'class' => 'h-4 w-4'])</span>
+                                    <span>{{ number_format((int) $course->enrollment_count) }} {{ __('frontend.students') }}</span>
+                                </dd>
                             </div>
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'award', 'class' => 'h-4 w-4'])</span>
+                            <div>
                                 <dt class="sr-only">{{ __('frontend.certificate') }}</dt>
-                                <dd class="text-slate-600">{{ __('frontend.certificate_included') }}</dd>
+                                <dd class="flex items-center gap-2.5 text-slate-600">
+                                    <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'award', 'class' => 'h-4 w-4'])</span>
+                                    <span>{{ __('frontend.certificate_included') }}</span>
+                                </dd>
                             </div>
-                            <div class="flex items-center gap-2.5">
-                                <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'unlock', 'class' => 'h-4 w-4'])</span>
+                            <div>
                                 <dt class="sr-only">{{ __('frontend.lifetime_access') }}</dt>
-                                <dd class="text-slate-600">{{ $accessLabel }}</dd>
+                                <dd class="flex items-center gap-2.5 text-slate-600">
+                                    <span class="text-slate-400">@include('frontend.components.icon', ['name' => 'unlock', 'class' => 'h-4 w-4'])</span>
+                                    <span>{{ $accessLabel }}</span>
+                                </dd>
                             </div>
                         </dl>
 

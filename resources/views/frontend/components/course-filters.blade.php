@@ -122,14 +122,14 @@
         </select>
     </div>
 
-    <div class="flex items-center gap-2 pt-1">
-        <button type="submit" class="btn-primary flex-1">
+    <div class="flex flex-col gap-2 pt-1">
+        <button type="submit" class="btn-primary w-full whitespace-nowrap">
             @include('frontend.components.icon', ['name' => 'filter', 'class' => 'h-4 w-4'])
             {{ __('frontend.apply_filters') }}
         </button>
-        <a href="{{ $clearUrl }}" class="btn-secondary !px-3" title="{{ __('frontend.clear_filters') }}">
+        <a href="{{ $clearUrl }}" class="btn-secondary w-full whitespace-nowrap" title="{{ __('frontend.clear_filters') }}">
             @include('frontend.components.icon', ['name' => 'refresh', 'class' => 'h-4 w-4'])
-            <span class="sr-only sm:not-sr-only">{{ __('frontend.clear_filters') }}</span>
+            <span>{{ __('frontend.clear_filters') }}</span>
         </a>
     </div>
 </form>

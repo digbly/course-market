@@ -2,9 +2,11 @@
 
 namespace Tests\Feature\Frontend;
 
+use Digbly\Core\Auth\Models\User;
 use Digbly\Core\Facades\Setting;
 use Digbly\Core\Models\Menus\Menu;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Password;
 use Tests\TestCase;
 
 class LocaleTest extends TestCase
@@ -129,5 +131,40 @@ class LocaleTest extends TestCase
 
         $this->assertStringContainsString('You may also like', $html);
         $this->assertStringNotContainsString($parent, $html);
+    }
+
+    public function test_vietnamese_auth_guards_and_logout_preserve_the_locale_prefix(): void
+    {
+        $this->get('/vi/checkout')->assertRedirect(url('/vi/login'));
+        $this->get('/vi/instructor/apply')->assertRedirect(url('/vi/login'));
+        $this->get('/vi/email/verify')->assertRedirect(url('/vi/login'));
+
+        $user = User::factory()->create();
+
+        $this->actingAs($user, 'web')
+            ->post('/vi/logout')
+            ->assertRedirect(url('/vi'));
+    }
+
+    public function test_vietnamese_register_and_password_reset_redirect_to_prefixed_routes(): void
+    {
+        $this->post('/vi/register', [
+            'name' => 'Vietnamese Learner',
+            'email' => 'vi-learner@example.test',
+            'password' => 'Secret123!',
+            'password_confirmation' => 'Secret123!',
+        ])->assertRedirect(url('/vi/email/verify'));
+
+        $this->post('/vi/logout');
+
+        $user = User::factory()->create(['email' => 'vi-reset@example.test']);
+        $token = Password::createToken($user);
+
+        $this->post('/vi/reset-password', [
+            'token' => $token,
+            'email' => 'vi-reset@example.test',
+            'password' => 'NewSecret123!',
+            'password_confirmation' => 'NewSecret123!',
+        ])->assertRedirect(url('/vi/login'));
     }
 }

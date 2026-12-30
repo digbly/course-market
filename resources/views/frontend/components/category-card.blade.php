@@ -23,7 +23,7 @@
         <div class="min-w-0">
             <h3 class="truncate text-base font-bold tracking-tight text-slate-900 group-hover:text-brand-700">{{ $name }}</h3>
             @if ($count !== null)
-                <p class="text-xs font-medium text-slate-500">{{ __('frontend.category_courses_count', ['count' => (int) $count]) }}</p>
+                <p class="text-xs font-medium text-slate-500">{{ trans_choice('frontend.category_courses_count', (int) $count) }}</p>
             @endif
         </div>
         <span class="ml-auto inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-50 text-slate-400 transition-colors group-hover:bg-brand-600 group-hover:text-white">

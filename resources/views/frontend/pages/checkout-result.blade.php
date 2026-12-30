@@ -24,7 +24,8 @@
         };
     @endphp
 
-    <div class="mx-auto max-w-3xl">
+    <div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+        <div class="mx-auto max-w-3xl">
         @if ($cancelled)
             <div class="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                 {{ __('lms_commerce.result.cancelled_note') }}
@@ -97,5 +98,6 @@
                 <a href="{{ lms_route('cart.index') }}" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ __('lms_commerce.cart.continue_shopping') }}</a>
             @endif
         </div>
+    </div>
     </div>
 @endsection

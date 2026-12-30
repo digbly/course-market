@@ -14,8 +14,11 @@
     $authInstructorProfile = $authInstructorProfile ?? null;
     $currentLocale = $currentLocale ?? app()->getLocale();
 
-    $metaTitle = trim((string) $__env->yieldContent('title'));
-    $metaDescription = trim((string) $__env->yieldContent('meta_description'));
+    // Inline @section('title', '...') values are escaped once by Blade when the
+    // section is stored; decode them before the layout escapes attributes so
+    // quotes and ampersands are only encoded a single time.
+    $metaTitle = html_entity_decode(trim((string) $__env->yieldContent('title')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $metaDescription = html_entity_decode(trim((string) $__env->yieldContent('meta_description')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $canonical = trim((string) $__env->yieldContent('canonical')) ?: url()->current();
     $ogTitle = trim((string) $__env->yieldContent('og_title')) ?: ($metaTitle !== '' ? $metaTitle : $siteName);
     $ogDescription = trim((string) $__env->yieldContent('og_description')) ?: $metaDescription;

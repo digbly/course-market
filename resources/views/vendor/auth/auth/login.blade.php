@@ -37,7 +37,7 @@
         <div>
             <div class="mb-1.5 flex items-center justify-between gap-2">
                 <label for="login-password" class="!mb-0 field-label">{{ __('frontend.auth_password_label') }}</label>
-                <a href="{{ \App\Support\LocaleUrl::auth('password.request') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_forgot_password') }}</a>
+                <a href="{{ \App\Support\LocaleUrl::auth('password.request') }}" class="inline-flex min-h-6 items-center text-xs font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_forgot_password') }}</a>
             </div>
             <div class="relative">
                 <input
@@ -69,7 +69,7 @@
         <div>
             <input type="hidden" name="remember" value="0">
             <label class="flex cursor-pointer items-center gap-2.5 text-sm text-slate-600">
-                <input type="checkbox" name="remember" value="1" class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" @checked(old('remember', true))>
+                <input type="checkbox" name="remember" value="1" class="h-6 w-6 rounded border-slate-300 text-brand-600 focus:ring-brand-500" @checked(old('remember', true))>
                 <span>{{ __('frontend.auth_remember_me') }}</span>
             </label>
         </div>
@@ -103,6 +103,6 @@
 
     <p class="mt-6 text-center text-sm text-slate-500">
         {{ __('frontend.auth_no_account') }}
-        <a href="{{ \App\Support\LocaleUrl::auth('register') }}" class="font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_create_account') }}</a>
+        <a href="{{ \App\Support\LocaleUrl::auth('register') }}" class="inline-block py-1 font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_create_account') }}</a>
     </p>
 @endsection

@@ -93,7 +93,7 @@
 
             <div class="min-w-0">
                 <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-                    <p class="text-sm font-semibold text-slate-600">{{ __('frontend.courses_found', ['count' => $total]) }}</p>
+                    <p class="text-sm font-semibold text-slate-600">{{ trans_choice('frontend.courses_found', $total) }}</p>
                     @if ($current('q') !== '')
                         <p class="text-sm text-slate-500">{{ __('frontend.results_for', ['query' => $current('q')]) }}</p>
                     @endif

@@ -31,7 +31,7 @@
 
     <h3 class="mt-4 text-base font-bold tracking-tight text-slate-900">
         @if ($url)
-            <a href="{{ $url }}" class="hover:text-brand-700">{{ $name }}</a>
+            <a href="{{ $url }}" class="inline-block py-1 hover:text-brand-700">{{ $name }}</a>
         @else
             {{ $name }}
         @endif
@@ -66,7 +66,7 @@
     </div>
 
     @if ($url)
-        <a href="{{ $url }}" class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
+        <a href="{{ $url }}" class="mt-5 inline-flex min-h-6 items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
             {{ __('frontend.view_profile') }}
             @include('frontend.components.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
         </a>

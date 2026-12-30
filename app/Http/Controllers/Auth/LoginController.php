@@ -41,6 +41,21 @@ class LoginController extends Controller
         return redirect()->intended($redirect ?? $this->homeFor($user));
     }
 
+    public function logout(Request $request): RedirectResponse
+    {
+        $user = Auth::guard('web')->user();
+
+        Auth::guard('web')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        if ($user !== null) {
+            do_action('auth.logout', $user);
+        }
+
+        return redirect()->to(home_url());
+    }
+
     protected function homeFor(User $user): string
     {
         if (method_exists($user, 'isSuperAdmin') && $user->isSuperAdmin()) {

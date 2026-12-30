@@ -10,7 +10,7 @@
     $authInstructorProfile = $authInstructorProfile ?? null;
 
     $announcement = (string) (theme_setting('announcement') ?: $messages['announcement_default']);
-    $topLinkClass = 'text-white/85 transition-colors hover:text-white';
+    $topLinkClass = 'inline-flex min-h-6 items-center text-white/85 transition-colors hover:text-white';
     $loginUrl = \App\Support\LocaleUrl::auth('login');
     $registerUrl = \App\Support\LocaleUrl::auth('register');
     $logoutUrl = \App\Support\LocaleUrl::auth('logout');
@@ -73,7 +73,7 @@
                     @include('frontend.components.language-switcher', ['variant' => 'inline'])
                 </div>
 
-                <a href="{{ $cartUrl }}" class="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700" aria-label="{{ $messages['cart'] }} ({{ str_replace(':count', (string) $cartCount, $messages['cart_count']) }})">
+                <a href="{{ $cartUrl }}" class="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700" aria-label="{{ $messages['cart'] }} ({{ trans_choice('frontend.cart_count', $cartCount) }})">
                     @include('frontend.components.icon', ['name' => 'shopping-cart', 'class' => 'h-5 w-5'])
                     @if ($cartCount > 0)
                         <span class="absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent-600 px-1 text-[10px] font-extrabold text-white shadow-sm">{{ $cartCount > 99 ? '99+' : $cartCount }}</span>

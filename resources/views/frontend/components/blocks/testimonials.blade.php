@@ -17,7 +17,7 @@
         @foreach ($items as $item)
             <figure class="card-surface flex h-full flex-col p-6">
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-amber-400" aria-label="{{ __('frontend.rating_label', ['rating' => $item['rating'] ?? 5]) }}">
+                    <span class="text-amber-400" role="img" aria-label="{{ __('frontend.rating_label', ['rating' => $item['rating'] ?? 5]) }}">
                         <span class="inline-flex gap-0.5" aria-hidden="true">
                             @for ($i = 1; $i <= 5; $i++)
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="{{ $i <= (int) ($item['rating'] ?? 5) ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="1.8" aria-hidden="true">

@@ -15,7 +15,7 @@
         @endif
 
         <h2 class="text-lg font-bold leading-snug tracking-tight text-slate-900">
-            <a href="{{ $post['url'] ?? '#' }}" class="transition-colors hover:text-brand-700">{{ $post['title'] }}</a>
+            <a href="{{ $post['url'] ?? '#' }}" class="inline-block py-1 transition-colors hover:text-brand-700">{{ $post['title'] }}</a>
         </h2>
 
         @if (! empty($post['description']))

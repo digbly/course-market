@@ -9,6 +9,7 @@ use App\Support\Lms\MenuSources\CategoryMenuSource;
 use App\Support\Lms\MenuSources\CourseMenuSource;
 use App\Support\Lms\MenuSources\InstructorMenuSource;
 use App\Support\Lms\PublicRoute;
+use App\Support\LocaleUrl;
 use App\Support\NavigationData;
 use App\Support\PostPresenter;
 use App\Support\SidebarData;
@@ -25,7 +26,11 @@ use Digbly\Core\Models\Pages\PageBlock as PageBlockModel;
 use Digbly\Core\Models\ThemeSidebar;
 use Digbly\Core\Support\Customizes\Customize as CustomizeBuilder;
 use Digbly\Core\Support\Customizes\CustomizeControl;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class FrontendServiceProvider extends ServiceProvider
@@ -46,6 +51,39 @@ class FrontendServiceProvider extends ServiceProvider
         $this->registerThemeSettings();
         $this->registerCustomizePanels();
         $this->registerViewComposer();
+        $this->configureLocaleAuthUrls();
+    }
+
+    /**
+     * Keep password-reset and email-verification links on the active locale.
+     */
+    protected function configureLocaleAuthUrls(): void
+    {
+        ResetPassword::createUrlUsing(static function (object $notifiable, string $token): string {
+            return LocaleUrl::auth('password.reset', [
+                'token' => $token,
+                'email' => $notifiable->getEmailForPasswordReset(),
+            ]);
+        });
+
+        VerifyEmail::createUrlUsing(static function (object $notifiable): string {
+            $params = [
+                'id' => $notifiable->getKey(),
+                'hash' => sha1($notifiable->getEmailForVerification()),
+            ];
+
+            if (LocaleUrl::isPrefixMode()
+                && LocaleUrl::activeLocale() !== LocaleUrl::defaultLocale()
+                && Route::has('frontend.locale.verification.verify.web')) {
+                return URL::temporarySignedRoute(
+                    'frontend.locale.verification.verify.web',
+                    now()->addMinutes(60),
+                    ['locale' => LocaleUrl::activeLocale()] + $params
+                );
+            }
+
+            return URL::temporarySignedRoute('verification.verify.web', now()->addMinutes(60), $params);
+        });
     }
 
     /**

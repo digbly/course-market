@@ -9,7 +9,8 @@
         $availableItems = array_values(array_filter($summary['items'], fn ($item) => $item['available']));
     @endphp
 
-    <div class="mb-6">
+    <div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+        <div class="mb-6">
         <h1 class="text-2xl font-bold tracking-tight text-slate-900">{{ __('lms_commerce.checkout.title') }}</h1>
         <p class="mt-1 text-sm text-slate-500">{{ __('lms_commerce.checkout.subtitle') }}</p>
     </div>
@@ -127,8 +128,9 @@
                 @if ($summary['coupon_error'])
                     <p class="mt-3 text-xs text-amber-600">{{ $summary['coupon_error'] }}</p>
                 @endif
-                <a href="{{ lms_route('cart.index') }}" class="mt-4 inline-block text-xs font-medium text-indigo-600 hover:underline">{{ __('lms_commerce.checkout.edit_cart') }}</a>
+                <a href="{{ lms_route('cart.index') }}" class="mt-4 inline-flex min-h-6 items-center text-xs font-medium text-indigo-600 hover:underline">{{ __('lms_commerce.checkout.edit_cart') }}</a>
             </div>
         </aside>
+    </div>
     </div>
 @endsection

@@ -47,7 +47,7 @@
     ];
 
     $newsletterUrl = \App\Support\Lms\PublicRoute::optionalUrl('newsletter.subscribe');
-    $footerLinkClass = 'text-sm text-slate-300 transition-colors hover:text-white';
+    $footerLinkClass = 'inline-flex min-h-6 items-center text-sm text-slate-300 transition-colors hover:text-white';
 @endphp
 
 <footer class="mt-16 bg-slate-950 text-slate-300">
@@ -159,7 +159,7 @@
                     <li class="flex items-start gap-2">
                         @include('frontend.components.icon', ['name' => 'mail', 'class' => 'mt-0.5 h-4 w-4 shrink-0 text-brand-300'])
                         <span><span class="block text-xs uppercase tracking-wide text-slate-300">{{ $messages['email_label'] }}</span>
-                            <a href="mailto:{{ $email }}" class="hover:text-white">{{ $email }}</a>
+                            <a href="mailto:{{ $email }}" class="inline-flex min-h-6 items-center hover:text-white">{{ $email }}</a>
                         </span>
                     </li>
                 @endif
@@ -167,7 +167,7 @@
                     <li class="flex items-start gap-2">
                         @include('frontend.components.icon', ['name' => 'phone', 'class' => 'mt-0.5 h-4 w-4 shrink-0 text-brand-300'])
                         <span><span class="block text-xs uppercase tracking-wide text-slate-300">{{ $messages['phone_label'] }}</span>
-                            <a href="tel:{{ $phoneTel }}" class="hover:text-white">{{ $phone }}</a>
+                            <a href="tel:{{ $phoneTel }}" class="inline-flex min-h-6 items-center hover:text-white">{{ $phone }}</a>
                         </span>
                     </li>
                 @endif

@@ -16,7 +16,7 @@
             : lms_money($promotion->value).' off';
     @endphp
 
-    <div class="space-y-10">
+    <div class="mx-auto w-full max-w-7xl space-y-10 px-4 py-8 sm:px-6 lg:py-10">
         <section class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
             @if ($banner)
                 <img src="{{ $banner }}" alt="{{ $promotion->name }}" class="h-56 w-full object-cover sm:h-72">
@@ -47,7 +47,7 @@
         <section class="space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 class="text-xl font-bold tracking-tight text-slate-900">{{ __('lms_growth.promotion_page.courses') }}</h2>
-                <a href="{{ \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">
+                <a href="{{ \App\Support\Lms\PublicRoute::url('courses.index', [], 'courses') }}" class="inline-flex min-h-6 items-center text-sm font-medium text-indigo-600 hover:text-indigo-500">
                     {{ __('lms_growth.promotion_page.back_to_courses') }}
                 </a>
             </div>
@@ -72,7 +72,7 @@
                                 </div>
                                 <div class="flex flex-1 flex-col gap-2 p-5">
                                     <h3 class="text-base font-semibold text-slate-900">
-                                        <a href="{{ $courseUrl($course) }}" class="hover:text-indigo-600">{{ $course->displayName() }}</a>
+                                        <a href="{{ $courseUrl($course) }}" class="inline-block py-1 hover:text-indigo-600">{{ $course->displayName() }}</a>
                                     </h3>
                                     @if ($course->displayShortDescription())
                                         <p class="line-clamp-2 text-sm text-slate-600">{{ $course->displayShortDescription() }}</p>

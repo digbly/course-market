@@ -70,9 +70,9 @@
         @else
             <p class="mb-5 text-sm font-semibold text-slate-600">
                 @if ($search !== '')
-                    {{ __('frontend.results_for', ['query' => $search]) }} · {{ __('frontend.bundles_found', ['count' => $total]) }}
+                    {{ __('frontend.results_for', ['query' => $search]) }} · {{ trans_choice('frontend.bundles_found', $total) }}
                 @else
-                    {{ __('frontend.bundles_found', ['count' => $total]) }}
+                    {{ trans_choice('frontend.bundles_found', $total) }}
                 @endif
             </p>
 

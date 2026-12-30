@@ -19,9 +19,9 @@
 
     <div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
         <nav class="mb-5 flex flex-wrap items-center gap-2 text-sm text-slate-500" aria-label="{{ __('frontend.breadcrumb_label') }}">
-            <a href="{{ home_url() }}" class="hover:text-brand-700">{{ __('frontend.home') }}</a>
+            <a href="{{ home_url() }}" class="inline-flex min-h-6 items-center hover:text-brand-700">{{ __('frontend.home') }}</a>
             @include('frontend.components.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5 text-slate-300'])
-            <a href="{{ \App\Support\Lms\PublicRoute::url('instructors.index', [], 'instructors') }}" class="hover:text-brand-700">{{ __('frontend.instructors') }}</a>
+            <a href="{{ \App\Support\Lms\PublicRoute::url('instructors.index', [], 'instructors') }}" class="inline-flex min-h-6 items-center hover:text-brand-700">{{ __('frontend.instructors') }}</a>
             @include('frontend.components.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5 text-slate-300'])
             <span class="font-semibold text-slate-800">{{ $instructor->displayName() }}</span>
         </nav>
@@ -113,7 +113,7 @@
                                 <ul class="mt-2.5 space-y-2">
                                     @foreach ($socialLinks as $link)
                                         <li>
-                                            <a href="{{ $link['url'] }}" target="_blank" rel="noreferrer noopener" class="inline-flex items-center gap-2 text-sm font-medium text-brand-600 hover:text-brand-700">
+                                            <a href="{{ $link['url'] }}" target="_blank" rel="noreferrer noopener" class="inline-flex min-h-6 items-center gap-2 text-sm font-medium text-brand-600 hover:text-brand-700">
                                                 @include('frontend.components.icon', ['name' => 'external', 'class' => 'h-3.5 w-3.5'])
                                                 {{ $link['label'] }}
                                             </a>
@@ -131,7 +131,7 @@
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div>
                     <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">{{ __('frontend.instructor_courses_title', ['name' => $instructor->displayName()]) }}</h2>
-                    <p class="mt-1 text-sm text-slate-500">{{ __('frontend.courses_found', ['count' => $courses->total()]) }}</p>
+                    <p class="mt-1 text-sm text-slate-500">{{ trans_choice('frontend.courses_found', $courses->total()) }}</p>
                 </div>
                 <a href="{{ \App\Support\Lms\PublicRoute::url('instructors.index', [], 'instructors') }}" class="btn-secondary !py-2 !text-xs">{{ __('frontend.block_view_all_instructors') }}</a>
             </div>

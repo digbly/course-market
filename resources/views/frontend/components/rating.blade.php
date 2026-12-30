@@ -5,7 +5,8 @@
     $sizeClass = $sizeClass ?? 'h-3.5 w-3.5';
 @endphp
 
-<span class="inline-flex items-center gap-1" aria-label="{{ __('frontend.rating_label', ['rating' => number_format($rating, 1)]) }}">
+<span class="inline-flex items-center gap-1">
+    <span class="sr-only">{{ __('frontend.rating_label', ['rating' => number_format($rating, 1)]) }}</span>
     <span class="inline-flex items-center gap-0.5 text-amber-400" aria-hidden="true">
         @for ($i = 1; $i <= 5; $i++)
             <svg class="{{ $sizeClass }}" viewBox="0 0 24 24" fill="{{ $i <= round($rating) ? 'currentColor' : 'none' }}" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -14,7 +15,7 @@
         @endfor
     </span>
     @if ($showValue)
-        <span class="text-xs font-bold text-slate-800">{{ number_format($rating, 1) }}</span>
+        <span class="text-xs font-bold text-slate-800" aria-hidden="true">{{ number_format($rating, 1) }}</span>
     @endif
     @if ($count !== null)
         <span class="text-xs text-slate-500">({{ (int) $count }})</span>

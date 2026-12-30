@@ -38,7 +38,7 @@
         <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
             <span class="chip bg-brand-50 text-brand-700">
                 @include('frontend.components.icon', ['name' => 'book-open', 'class' => 'h-3.5 w-3.5'])
-                {{ __('frontend.bundles_course_count', ['count' => $coursesCount]) }}
+                {{ trans_choice('frontend.bundles_course_count', $coursesCount) }}
             </span>
             @if ($savingsAmount > 0)
                 <span class="chip bg-emerald-50 text-emerald-700">{{ __('frontend.bundles_savings', ['amount' => lms_money($savingsAmount)]) }}</span>
@@ -46,7 +46,7 @@
         </div>
 
         <h3 class="text-base font-bold leading-snug tracking-tight text-slate-900">
-            <a href="{{ $url }}" class="transition-colors hover:text-brand-700">{{ $name }}</a>
+            <a href="{{ $url }}" class="inline-block py-1 transition-colors hover:text-brand-700">{{ $name }}</a>
         </h3>
 
         @if ($description)
@@ -67,7 +67,7 @@
                 @else
                     <span class="text-base font-extrabold text-slate-900">{{ lms_money($price) }}</span>
                     @if ($compareAt > $price)
-                        <span class="text-xs font-medium text-slate-400 line-through" aria-label="{{ __('frontend.original_price') }}">{{ lms_money($compareAt) }}</span>
+                        <span class="text-xs font-medium text-slate-400 line-through"><span class="sr-only">{{ __('frontend.original_price') }}: </span>{{ lms_money($compareAt) }}</span>
                     @endif
                 @endif
             </div>

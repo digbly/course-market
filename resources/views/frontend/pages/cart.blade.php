@@ -9,7 +9,8 @@
         $availableItems = array_values(array_filter($summary['items'], fn ($item) => $item['available']));
     @endphp
 
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <div class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">{{ __('lms_commerce.cart.title') }}</h1>
             <p class="mt-1 text-sm text-slate-500">{{ __('lms_commerce.cart.subtitle') }}</p>
@@ -66,7 +67,7 @@
                             <form method="POST" action="{{ lms_route('cart.items.destroy', $item['id']) }}">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-xs font-medium text-rose-500 hover:text-rose-600">{{ __('lms_commerce.cart.remove') }}</button>
+                                <button type="submit" class="inline-flex min-h-6 min-w-6 items-center justify-center text-xs font-medium text-rose-500 hover:text-rose-600">{{ __('lms_commerce.cart.remove') }}</button>
                             </form>
                         </div>
                     </div>
@@ -89,7 +90,7 @@
                             <form method="POST" action="{{ lms_route('cart.coupon.destroy') }}">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="text-xs font-medium text-rose-500">{{ __('lms_commerce.cart.coupon_remove') }}</button>
+                                <button type="submit" class="inline-flex min-h-6 min-w-6 items-center justify-center text-xs font-medium text-rose-500">{{ __('lms_commerce.cart.coupon_remove') }}</button>
                             </form>
                         </div>
                     @endif
@@ -120,4 +121,5 @@
             </aside>
         </div>
     @endif
+    </div>
 @endsection

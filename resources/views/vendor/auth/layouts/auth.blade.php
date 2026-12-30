@@ -54,7 +54,7 @@
                         @include('frontend.components.icon', ['name' => 'sparkles', 'class' => 'h-3.5 w-3.5'])
                         {{ $messages['auth_secure_login'] ?? '' }}
                     </span>
-                    <h2 class="mt-5 text-3xl font-black leading-tight tracking-tight xl:text-4xl">{{ $messages['auth_panel_heading'] ?? '' }}</h2>
+                    <p class="mt-5 text-3xl font-black leading-tight tracking-tight xl:text-4xl">{{ $messages['auth_panel_heading'] ?? '' }}</p>
                     <p class="mt-4 text-sm leading-7 text-white/80 xl:text-base">{{ $messages['auth_panel_description'] ?? '' }}</p>
 
                     <ul class="mt-8 space-y-3">
@@ -92,7 +92,7 @@
                             </span>
                             <span class="text-base font-extrabold tracking-tight text-slate-900">{{ $siteName }}</span>
                         </a>
-                        <a href="{{ home_url() }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-brand-700">
+                        <a href="{{ home_url() }}" class="inline-flex min-h-6 items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-brand-700">
                             @include('frontend.components.icon', ['name' => 'arrow-left', 'class' => 'h-3.5 w-3.5'])
                             {{ $messages['back_home'] ?? '' }}
                         </a>

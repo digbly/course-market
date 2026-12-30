@@ -13,7 +13,7 @@
         <ul class="space-y-3">
             @foreach ($posts as $post)
                 <li>
-                    <a href="{{ $post['url'] ?? '#' }}" class="block text-sm font-semibold leading-snug text-slate-700 transition-colors hover:text-brand-700">{{ $post['title'] }}</a>
+                    <a href="{{ $post['url'] ?? '#' }}" class="block py-1 text-sm font-semibold leading-snug text-slate-700 transition-colors hover:text-brand-700">{{ $post['title'] }}</a>
                     <span class="mt-0.5 block text-xs text-slate-400">{{ ! empty($post['created_at']) ? \Illuminate\Support\Carbon::parse($post['created_at'])->format('M j, Y') : '' }}</span>
                 </li>
             @endforeach

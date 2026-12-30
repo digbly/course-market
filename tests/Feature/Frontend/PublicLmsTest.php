@@ -939,4 +939,63 @@ class PublicLmsTest extends TestCase
             ->assertSee(PublicRoute::url('instructor.courses.index', [], 'instructor/courses'), false)
             ->assertSee(PublicRoute::url('instructor.apply', [], 'instructor/apply'), false);
     }
+
+    public function test_search_title_escapes_quotes_once(): void
+    {
+        $this->get('/search?q=laravel')
+            ->assertOk()
+            ->assertSee('<title>Search results for &quot;laravel&quot;</title>', false)
+            ->assertDontSee('&amp;quot;', false);
+    }
+
+    public function test_instructors_and_counts_use_grammatically_correct_labels(): void
+    {
+        $instructor = $this->makeInstructor(['name' => 'Jane Doe'], [
+            'display_name' => 'Jane Doe',
+            'slug' => 'jane-doe',
+        ]);
+        $category = $this->makeCategory('Design', 'design');
+        $this->makeCourse($instructor, $category, 'Product Design Pro', 'product-design-pro');
+
+        $this->get('/instructors')
+            ->assertOk()
+            ->assertSee('1 instructor found')
+            ->assertDontSee('1 courses found');
+
+        $this->get('/search?q=Product')
+            ->assertOk()
+            ->assertSee('1 course')
+            ->assertDontSee('1 courses');
+
+        $this->get('/courses')
+            ->assertOk()
+            ->assertSee('1 course found')
+            ->assertDontSee('1 courses found');
+    }
+
+    public function test_pricing_plan_features_skip_bullets_already_generated_from_plan_flags(): void
+    {
+        $plan = SubscriptionPlan::query()->create([
+            'is_active' => true,
+            'price' => 999,
+            'billing_interval' => SubscriptionPlan::INTERVAL_MONTH,
+            'interval_count' => 1,
+            'is_all_courses' => true,
+            'community_access' => true,
+            'features' => ['Unlimited access to every course', 'Member community', 'HD streaming', 'Cancel anytime'],
+            'position' => 0,
+        ]);
+        $plan->translations()->create([
+            'locale' => 'en',
+            'name' => 'Monthly All Access',
+            'slug' => 'monthly-all-access',
+            'description' => 'Everything unlocked monthly.',
+        ]);
+
+        $this->get('/pricing')
+            ->assertOk()
+            ->assertSee('HD streaming')
+            ->assertSee('Cancel anytime')
+            ->assertViewHas('planFeatures', fn (array $features): bool => $features[(string) $plan->getKey()] === ['HD streaming', 'Cancel anytime']);
+    }
 }

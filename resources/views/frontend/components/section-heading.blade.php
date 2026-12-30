@@ -23,7 +23,7 @@
     </div>
 
     @if ($sectionActionUrl && $sectionActionLabel)
-        <a href="{{ $sectionActionUrl }}" class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700">
+        <a href="{{ $sectionActionUrl }}" class="inline-flex min-h-6 shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700">
             <span>{{ $sectionActionLabel }}</span>
             @include('frontend.components.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
         </a>

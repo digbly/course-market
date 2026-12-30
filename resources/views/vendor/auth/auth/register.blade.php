@@ -106,6 +106,6 @@
 
     <p class="mt-6 text-center text-sm text-slate-500">
         {{ __('frontend.auth_has_account') }}
-        <a href="{{ \App\Support\LocaleUrl::auth('login') }}" class="font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_sign_in') }}</a>
+        <a href="{{ \App\Support\LocaleUrl::auth('login') }}" class="inline-block py-1 font-semibold text-brand-600 hover:text-brand-700">{{ __('frontend.auth_sign_in') }}</a>
     </p>
 @endsection

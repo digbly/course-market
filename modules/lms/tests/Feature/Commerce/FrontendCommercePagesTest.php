@@ -22,8 +22,9 @@ class FrontendCommercePagesTest extends TestCase
             ->post(route('frontend.cart.items.store'), ['item_type' => 'course', 'item_id' => $course->id])
             ->assertRedirect();
 
-        $this->actingAs($user, 'web')->get(route('frontend.cart.index'))->assertOk()->assertSee($course->displayName());
-        $this->actingAs($user, 'web')->get(route('frontend.checkout.show'))->assertOk()->assertSee($method->displayName());
+        $container = 'mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10';
+        $this->actingAs($user, 'web')->get(route('frontend.cart.index'))->assertOk()->assertSee($course->displayName())->assertSee($container, false);
+        $this->actingAs($user, 'web')->get(route('frontend.checkout.show'))->assertOk()->assertSee($method->displayName())->assertSee($container, false);
 
         $this->actingAs($user, 'web')->post(route('frontend.checkout.store'), [
             'payment_method_id' => $method->id,
@@ -35,7 +36,8 @@ class FrontendCommercePagesTest extends TestCase
         $this->actingAs($user, 'web')
             ->get(route('frontend.checkout.result', ['order' => $order->number]))
             ->assertOk()
-            ->assertSee($order->number);
+            ->assertSee($order->number)
+            ->assertSee($container, false);
 
         $this->actingAs($user, 'web')
             ->get(route('frontend.checkout.cancel', ['order' => $order->number]))
