@@ -160,6 +160,31 @@
     .article-content pre code {
         @apply bg-transparent p-0 text-slate-100;
     }
+
+    .course-tab[aria-current="true"] {
+        @apply bg-brand-600 text-white shadow-sm shadow-brand-600/20 hover:bg-brand-600 hover:text-white;
+    }
+
+    .course-tab-fade-left,
+    .course-tab-fade-right {
+        opacity: 0;
+        transition: opacity 0.15s ease;
+    }
+
+    .course-tab-prev,
+    .course-tab-next {
+        display: none;
+    }
+
+    [data-can-scroll-left="true"] .course-tab-fade-left,
+    [data-can-scroll-right="true"] .course-tab-fade-right {
+        opacity: 1;
+    }
+
+    [data-can-scroll-left="true"] .course-tab-prev,
+    [data-can-scroll-right="true"] .course-tab-next {
+        display: inline-flex;
+    }
 }
 
 @keyframes brand-float {

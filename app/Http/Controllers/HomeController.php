@@ -145,8 +145,8 @@ class HomeController extends FrontendController
                 'component' => 'Blocks/Newsletter',
                 'view' => 'frontend.components.blocks.newsletter',
                 'data' => [
-                    'title' => (string) theme_setting('newsletter_title', __('frontend.newsletter_title_default')),
-                    'description' => (string) theme_setting('newsletter_description', __('frontend.newsletter_description_default')),
+                    'title' => __('frontend.block_newsletter_title'),
+                    'description' => __('frontend.block_newsletter_description'),
                 ],
             ],
         ];

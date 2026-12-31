@@ -322,10 +322,10 @@ class FrontendServiceProvider extends ServiceProvider
             'data' => fn (PageBlockModel $block, array $data): array => [
                 'title' => filled($data['title'] ?? null)
                     ? (string) $data['title']
-                    : (string) theme_setting('newsletter_title', __('frontend.newsletter_title_default')),
+                    : __('frontend.block_newsletter_title'),
                 'description' => filled($data['description'] ?? null)
                     ? (string) $data['description']
-                    : (string) theme_setting('newsletter_description', __('frontend.newsletter_description_default')),
+                    : __('frontend.block_newsletter_description'),
             ],
         ]);
 

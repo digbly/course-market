@@ -476,6 +476,12 @@ class PublicLmsTest extends TestCase
             ->assertSee('Locked lesson')
             ->assertSee(__('frontend.free_preview'))
             ->assertSee(__('frontend.locked'))
+            ->assertSee('data-course-tabs', false)
+            ->assertSee('data-course-tablist', false)
+            ->assertSee('data-course-tabs-prev', false)
+            ->assertSee('data-course-tabs-next', false)
+            ->assertSee('course-tab-fade-right', false)
+            ->assertSee('aria-label="'.__('frontend.course_tabs_scroll_right').'"', false)
             ->assertSee(__('frontend.what_you_will_learn'))
             ->assertSee('Build web apps')
             ->assertSee('Developers and makers')
@@ -875,6 +881,22 @@ class PublicLmsTest extends TestCase
             ->assertSee(__('frontend.auth_reset_submit'));
     }
 
+    public function test_home_renders_a_single_newsletter_form_and_a_distinct_learning_cta(): void
+    {
+        $response = $this->get('/')->assertOk();
+        $html = $response->getContent();
+
+        $response
+            ->assertSee('id="newsletter-email"', false)
+            ->assertDontSee('id="block-newsletter-email"', false)
+            ->assertSee(__('frontend.block_newsletter_title'))
+            ->assertSee(__('frontend.block_newsletter_cta_blog'))
+            ->assertSee(__('frontend.block_newsletter_cta_courses'));
+
+        $this->assertSame(1, substr_count($html, 'name="email"'));
+        $this->assertSame(1, substr_count($html, 'action="'.route('frontend.newsletter.subscribe').'"'));
+    }
+
     public function test_demo_seed_command_is_idempotent(): void
     {
         Storage::fake('public');
@@ -891,7 +913,19 @@ class PublicLmsTest extends TestCase
 
         $this->get('/about')
             ->assertOk()
-            ->assertSee('About us');
+            ->assertSee('About us')
+            ->assertSee('Practical learning for real careers')
+            ->assertSee('For instructors');
+
+        $this->get('/contact')
+            ->assertOk()
+            ->assertSee('How can we help?')
+            ->assertSee(__('frontend.contact_details_title'))
+            ->assertSee('hello@coursemarket.test')
+            ->assertSee('+1 (555) 010-2030')
+            ->assertSee('123 Learning Way, Suite 400, San Francisco, CA')
+            ->assertSee('mailto:hello@coursemarket.test', false)
+            ->assertSee('tel:+15550102030', false);
 
         Setting::set('multiple_language', 'prefix');
         Setting::set('language', 'en');
@@ -899,6 +933,15 @@ class PublicLmsTest extends TestCase
         $this->get('/vi')
             ->assertOk()
             ->assertSee('Học kỹ năng mới');
+
+        $this->get('/vi/about')
+            ->assertOk()
+            ->assertSee('Học thực tế cho công việc thực tế');
+
+        $this->get('/vi/contact')
+            ->assertOk()
+            ->assertSee('Chúng tôi có thể giúp gì cho bạn?')
+            ->assertSee(__('frontend.contact_details_title', [], 'vi'));
     }
 
     public function test_portal_layout_renders_area_sidebar_and_user_chip(): void

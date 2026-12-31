@@ -371,12 +371,16 @@ trait SeedsPublicSite
             ],
             [
                 'block' => 'newsletter',
-                'label' => ['en' => 'Newsletter', 'vi' => 'Bản tin'],
+                'label' => ['en' => 'Learning resources CTA', 'vi' => 'Lời mời tài nguyên học tập'],
                 'data' => [],
                 'fields' => [
+                    'en' => [
+                        'title' => 'Keep learning between courses',
+                        'description' => 'Read practical guides, study tips and fresh course picks from our instructors and community.',
+                    ],
                     'vi' => [
-                        'title' => 'Cập nhật hành trình học tập',
-                        'description' => 'Nhận một email hữu ích mỗi tuần với khóa học, mẹo học và ưu đãi.',
+                        'title' => 'Tiếp tục học tập giữa các khóa học',
+                        'description' => 'Đọc hướng dẫn thực tế, mẹo học tập và những gợi ý khóa học mới từ giảng viên và cộng đồng.',
                     ],
                 ],
             ],
@@ -392,20 +396,21 @@ trait SeedsPublicSite
                 ]
             );
 
-            $block->translations()->updateOrCreate(
-                ['locale' => 'en'],
-                ['label' => $attributes['label']['en']]
-            );
+            foreach (['en', 'vi'] as $locale) {
+                $translation = [
+                    'locale' => $locale,
+                    'label' => $attributes['label'][$locale],
+                ];
 
-            $vi = ['locale' => 'vi', 'label' => $attributes['label']['vi']];
-            if (! empty($attributes['fields']['vi'])) {
-                $vi['fields'] = $attributes['fields']['vi'];
+                if (! empty($attributes['fields'][$locale])) {
+                    $translation['fields'] = $attributes['fields'][$locale];
+                }
+
+                $block->translations()->updateOrCreate(
+                    ['locale' => $locale],
+                    $translation
+                );
             }
-
-            $block->translations()->updateOrCreate(
-                ['locale' => 'vi'],
-                $vi
-            );
         }
 
         try {
@@ -418,8 +423,8 @@ trait SeedsPublicSite
     protected function seedPages(): void
     {
         $pages = [
-            ['slug' => 'about', 'slug_vi' => 'gioi-thieu', 'title' => ['en' => 'About us', 'vi' => 'Giới thiệu'], 'description' => ['en' => 'About Course Market.', 'vi' => 'Giới thiệu về Course Market.']],
-            ['slug' => 'contact', 'slug_vi' => 'lien-he', 'title' => ['en' => 'Contact', 'vi' => 'Liên hệ'], 'description' => ['en' => 'Get in touch with our team.', 'vi' => 'Liên hệ với đội ngũ của chúng tôi.']],
+            ['slug' => 'about', 'slug_vi' => 'gioi-thieu', 'title' => ['en' => 'About us', 'vi' => 'Giới thiệu'], 'description' => ['en' => 'Learn how Course Market combines expert-led, project-based courses with flexible schedules and verified certificates.', 'vi' => 'Tìm hiểu cách Course Market kết hợp khóa học thực hành từ chuyên gia với lịch học linh hoạt và chứng chỉ xác thực.'], 'content_key' => 'frontend.about_page_content'],
+            ['slug' => 'contact', 'slug_vi' => 'lien-he', 'title' => ['en' => 'Contact', 'vi' => 'Liên hệ'], 'description' => ['en' => 'Contact the Course Market support team by email, phone or our San Francisco office.', 'vi' => 'Liên hệ đội ngũ hỗ trợ Course Market qua email, điện thoại hoặc văn phòng tại San Francisco.'], 'content_key' => 'frontend.contact_page_content'],
             ['slug' => 'privacy', 'slug_vi' => 'chinh-sach-bao-mat', 'title' => ['en' => 'Privacy policy', 'vi' => 'Chính sách bảo mật'], 'description' => ['en' => 'How we handle your data.', 'vi' => 'Cách chúng tôi bảo vệ dữ liệu của bạn.']],
             ['slug' => 'terms', 'slug_vi' => 'dieu-khoan-dich-vu', 'title' => ['en' => 'Terms of service', 'vi' => 'Điều khoản dịch vụ'], 'description' => ['en' => 'The rules for using our platform.', 'vi' => 'Các quy định khi sử dụng nền tảng.']],
             ['slug' => 'refund-policy', 'slug_vi' => 'chinh-sach-hoan-tien', 'title' => ['en' => 'Refund policy', 'vi' => 'Chính sách hoàn tiền'], 'description' => ['en' => 'Our refund promise.', 'vi' => 'Cam kết hoàn tiền của chúng tôi.']],
@@ -440,12 +445,16 @@ trait SeedsPublicSite
                 $title = $attributes['title'][$locale];
                 $description = $attributes['description'][$locale];
 
+                $content = isset($attributes['content_key'])
+                    ? trans($attributes['content_key'], [], $locale)
+                    : '<p>'.e($description).'</p><p>'.e($title).' — '.e(__('frontend.footer_text_default', [], $locale)).'</p>';
+
                 $page->translations()->create([
                     'locale' => $locale,
                     'title' => $title,
                     'slug' => $locale === 'vi' ? $attributes['slug_vi'] : $attributes['slug'],
                     'description' => $description,
-                    'content' => '<p>'.e($description).'</p><p>'.e($title).' — '.e(__('frontend.footer_text_default')).'</p>',
+                    'content' => $content,
                 ]);
             }
         }

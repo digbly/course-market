@@ -2,6 +2,7 @@
 
 namespace Modules\Lms\Tests\Feature\Commerce;
 
+use App\Support\ThemeMedia;
 use Illuminate\Support\Facades\Http;
 use Modules\Lms\Models\Order;
 use Modules\Lms\Models\PayoutRequest;
@@ -62,6 +63,24 @@ class FrontendCommercePagesTest extends TestCase
         $this->actingAs($user, 'web')
             ->get(route('frontend.student.refunds.index'))
             ->assertOk();
+    }
+
+    public function test_cart_line_item_uses_generated_cover_when_course_has_no_thumbnail(): void
+    {
+        $course = $this->course(5000);
+
+        $this->post(route('frontend.cart.items.store'), [
+            'item_type' => 'course',
+            'item_id' => $course->id,
+        ])->assertRedirect();
+
+        $placeholder = ThemeMedia::coursePlaceholder($course->displaySlug());
+
+        $this->get(route('frontend.cart.index'))
+            ->assertOk()
+            ->assertSee($course->displayName())
+            ->assertSee('src="'.$placeholder.'"', false)
+            ->assertSee('alt="'.$course->displayName().'"', false);
     }
 
     public function test_instructor_commerce_pages_render_and_create_payout(): void

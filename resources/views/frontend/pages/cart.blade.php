@@ -47,12 +47,25 @@
         </div>
     @else
         <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <div class="space-y-4">
+            <div class="min-w-0 space-y-4">
                 @foreach ($summary['items'] as $item)
+                    @php
+                        $thumbnail = $item['thumbnail_url']
+                            ?: match ($item['item_type']) {
+                                'course' => \App\Support\ThemeMedia::coursePlaceholder((string) $item['item_id']),
+                                'bundle' => \App\Support\ThemeMedia::asset('bundle-placeholder.svg'),
+                                default => null,
+                            };
+                        $fallbackIcon = $item['item_type'] === 'bundle' ? 'book-open' : ($item['item_type'] === 'course' ? 'graduation-cap' : 'award');
+                    @endphp
                     <div class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-4">
-                        <div class="h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-slate-100">
-                            @if ($item['thumbnail_url'])
-                                <img src="{{ $item['thumbnail_url'] }}" alt="{{ $item['name'] }}" class="h-full w-full object-cover">
+                        <div class="h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-brand-50">
+                            @if ($thumbnail)
+                                <img src="{{ $thumbnail }}" alt="{{ $item['name'] }}" class="h-full w-full object-cover">
+                            @else
+                                <span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-500 to-accent-500 text-white" aria-hidden="true">
+                                    @include('frontend.components.icon', ['name' => $fallbackIcon, 'class' => 'h-6 w-6'])
+                                </span>
                             @endif
                         </div>
                         <div class="min-w-0 flex-1">
@@ -74,7 +87,7 @@
                 @endforeach
             </div>
 
-            <aside class="space-y-5">
+            <aside class="min-w-0 space-y-5">
                 <div class="rounded-2xl border border-slate-200 bg-white p-5">
                     <h2 class="text-base font-semibold text-slate-900">{{ __('lms_commerce.cart.summary') }}</h2>
 

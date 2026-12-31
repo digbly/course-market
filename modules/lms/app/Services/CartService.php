@@ -2,6 +2,7 @@
 
 namespace Modules\Lms\Services;
 
+use App\Support\ThemeMedia;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -357,7 +358,9 @@ class CartService
                 return null;
             }
 
-            return [$course, (int) $course->effectivePrice(), $course->displayName(), $course, $course->thumbnailUrl()];
+            $fallback = ThemeMedia::coursePlaceholder($course->displaySlug());
+
+            return [$course, (int) $course->effectivePrice(), $course->displayName(), $course, $course->thumbnailUrl($fallback) ?? $fallback];
         }
 
         if ($itemType === CartItem::TYPE_BUNDLE && class_exists(Bundle::class)) {
@@ -367,7 +370,9 @@ class CartService
                 return null;
             }
 
-            return [$bundle, max(0, (int) $bundle->price), $bundle->displayName(), null, $bundle->thumbnailUrl()];
+            $fallback = ThemeMedia::asset('bundle-placeholder.svg');
+
+            return [$bundle, max(0, (int) $bundle->price), $bundle->displayName(), null, $bundle->thumbnailUrl($fallback) ?? $fallback];
         }
 
         if ($itemType === CartItem::TYPE_SUBSCRIPTION_PLAN && class_exists(SubscriptionPlan::class)) {

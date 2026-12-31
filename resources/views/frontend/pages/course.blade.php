@@ -166,13 +166,23 @@
                     </section>
                 @endif
 
-                <nav class="card-surface flex gap-1 overflow-x-auto p-1.5 text-sm" aria-label="{{ __('frontend.course_details') }}">
-                    <a href="#overview" class="shrink-0 rounded-xl px-3.5 py-2 font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700">{{ __('frontend.course_overview') }}</a>
-                    <a href="#curriculum" class="shrink-0 rounded-xl px-3.5 py-2 font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700">{{ __('frontend.curriculum') }}</a>
-                    <a href="#instructor" class="shrink-0 rounded-xl px-3.5 py-2 font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700">{{ __('frontend.course_instructor') }}</a>
-                    <a href="#reviews" class="shrink-0 rounded-xl px-3.5 py-2 font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700">{{ __('frontend.course_reviews') }} ({{ (int) $course->rating_count }})</a>
-                    <a href="#qa" class="shrink-0 rounded-xl px-3.5 py-2 font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700">{{ __('frontend.course_qa') }}</a>
-                </nav>
+                <div class="relative" data-course-tabs data-can-scroll-left="false" data-can-scroll-right="true">
+                    <nav data-course-tablist class="card-surface flex gap-1 overflow-x-auto scroll-smooth p-1.5 pr-12 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="{{ __('frontend.course_details') }}">
+                        <a href="#overview" data-course-tab data-tab-target="overview" aria-current="true" class="course-tab shrink-0 rounded-xl px-3.5 py-2 font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700">{{ __('frontend.course_overview') }}</a>
+                        <a href="#curriculum" data-course-tab data-tab-target="curriculum" class="course-tab shrink-0 rounded-xl px-3.5 py-2 font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700">{{ __('frontend.curriculum') }}</a>
+                        <a href="#instructor" data-course-tab data-tab-target="instructor" class="course-tab shrink-0 rounded-xl px-3.5 py-2 font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700">{{ __('frontend.course_instructor') }}</a>
+                        <a href="#reviews" data-course-tab data-tab-target="reviews" class="course-tab shrink-0 rounded-xl px-3.5 py-2 font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700">{{ __('frontend.course_reviews') }} ({{ (int) $course->rating_count }})</a>
+                        <a href="#qa" data-course-tab data-tab-target="qa" class="course-tab shrink-0 rounded-xl px-3.5 py-2 font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700">{{ __('frontend.course_qa') }}</a>
+                    </nav>
+                    <span class="course-tab-fade-left pointer-events-none absolute inset-y-1.5 left-0 w-14 rounded-l-2xl bg-gradient-to-r from-white via-white/85 to-transparent" aria-hidden="true"></span>
+                    <span class="course-tab-fade-right pointer-events-none absolute inset-y-1.5 right-0 w-14 rounded-r-2xl bg-gradient-to-l from-white via-white/85 to-transparent" aria-hidden="true"></span>
+                    <button type="button" data-course-tabs-prev class="course-tab-prev absolute left-2 top-1/2 h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm hover:bg-brand-50 hover:text-brand-700" aria-label="{{ __('frontend.course_tabs_scroll_left') }}">
+                        @include('frontend.components.icon', ['name' => 'chevron-left', 'class' => 'h-4 w-4'])
+                    </button>
+                    <button type="button" data-course-tabs-next class="course-tab-next absolute right-2 top-1/2 h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm hover:bg-brand-50 hover:text-brand-700" aria-label="{{ __('frontend.course_tabs_scroll_right') }}">
+                        @include('frontend.components.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4'])
+                    </button>
+                </div>
 
                 <section id="overview" class="card-surface scroll-mt-28 p-6 sm:p-8">
                     <h2 class="text-xl font-extrabold tracking-tight text-slate-900">{{ __('frontend.course_overview') }}</h2>

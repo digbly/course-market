@@ -23,6 +23,9 @@ class PageController extends FrontendController
 
         $template = $page->template !== null ? PageTemplate::get($page->template) : null;
         $blocks = $template !== null ? app(PageBlockRenderer::class)->payload($page) : [];
+        $isContactPage = $page->translations()
+            ->whereIn('slug', ['contact', 'lien-he'])
+            ->exists();
 
         return $this->render('frontend.pages.page', [
             'heading' => $translation?->title,
@@ -31,6 +34,7 @@ class PageController extends FrontendController
                 ? null
                 : app(HtmlSanitizer::class)->sanitize($translation->content),
             'metaDescription' => $translation?->description,
+            'contactDetails' => $isContactPage ? $this->contactDetails() : null,
             'template' => $template !== null ? [
                 'key' => $template->key,
                 'label' => $template->get('label'),
@@ -38,5 +42,24 @@ class PageController extends FrontendController
             ] : null,
             'blocks' => $blocks,
         ]);
+    }
+
+    /**
+     * Theme customizer contact details shown on the Contact page.
+     *
+     * @return array{email: string, phone: string, phone_tel: string, address: string}
+     */
+    protected function contactDetails(): array
+    {
+        $email = (string) (theme_setting('email') ?: theme_setting('contact_email') ?: '');
+        $phone = (string) (theme_setting('phone') ?: theme_setting('contact_phone') ?: '');
+        $address = (string) (theme_setting('address') ?: theme_setting('contact_address') ?: '');
+
+        return [
+            'email' => $email,
+            'phone' => $phone,
+            'phone_tel' => preg_replace('/[^0-9+]/', '', $phone),
+            'address' => $address,
+        ];
     }
 }

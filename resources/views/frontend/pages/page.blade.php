@@ -36,6 +36,12 @@
                     @endif
                 </div>
             </article>
+
+            @if (! empty($contactDetails))
+                <div class="mx-auto mt-8 max-w-3xl">
+                    @include('frontend.components.contact-details', ['details' => $contactDetails])
+                </div>
+            @endif
         @endif
     </div>
 @endsection
